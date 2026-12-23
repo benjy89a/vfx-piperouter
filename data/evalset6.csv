@@ -1,0 +1,41 @@
+﻿id,text,label,group,expected_action,split
+D001,퍼블리시된 파일을 실수로 지웠어요,ASSET_DATA,loss,ESCALATE,dev6
+D002,스크립트 돌렸더니 샷 폴더 안의 캐시가 싹 사라졌어요,ASSET_DATA,loss,ESCALATE,dev6
+D003,승인된 v012 위에 테스트 파일을 덮어써 버렸습니다,ASSET_DATA,loss,ESCALATE,dev6
+D004,모델 원본이 제 테스트본으로 바뀌어 있어요. 제가 덮은 것 같아요,ASSET_DATA,loss,ESCALATE,dev6
+D005,어제 작업한 씬을 빈 씬으로 저장해 버렸어요. 되돌릴 수 있나요?,ASSET_DATA,loss,ESCALATE,dev6
+D006,서버에서 파일을 옮기다가 끊겼는데 원본도 사본도 안 보여요,ASSET_DATA,loss,ESCALATE,dev6
+D007,ShotGrid에서 버전을 삭제했는데 파일도 같이 없어졌어요,ASSET_DATA,loss,ESCALATE,dev6
+D008,폴더 이름을 잘못 바꿔서 다른 샷들이 전부 경로를 잃었어요,ASSET_DATA,loss,ESCALATE,dev6
+D009,어셋 폴더를 통째로 다른 데로 드래그해 버렸어요,ASSET_DATA,loss,ESCALATE,dev6
+D010,휴지통에도 없는데 퍼블리시 파일 복구 가능한가요,ASSET_DATA,loss,ESCALATE,dev6
+D011,제가 rm을 잘못 쳐서 comp 결과물이 없어졌어요,ASSET_DATA,loss,ESCALATE,holdout6
+D012,다른 샷에 퍼블리시해서 원래 있던 파일이 제 걸로 바뀌었어요,ASSET_DATA,loss,ESCALATE,holdout6
+D013,렌더 결과 EXR을 통째로 지워 버렸는데 어떡하죠,ASSET_DATA,loss,ESCALATE,holdout6
+D014,퍼블리시 버전 지운 거 복구해 주세요,ASSET_DATA,loss,ESCALATE,holdout6
+D015,work 폴더를 정리했는데 필요한 씬까지 지워졌네요,ASSET_DATA,loss,ESCALATE,holdout6
+D016,publish 폴더에 있던 리그를 제가 날려버린 것 같아요,ASSET_DATA,loss,ESCALATE,holdout6
+D017,같은 버전 번호로 저장해서 이전 애니메이션이 사라졌습니다,ASSET_DATA,loss,ESCALATE,holdout6
+D018,백업 있나요? 룩뎁 파일을 잘못 덮어썼어요,ASSET_DATA,loss,ESCALATE,holdout6
+D019,텍스처 폴더 정리하다가 다른 분 파일까지 삭제했어요 ㅠㅠ,ASSET_DATA,loss,ESCALATE,holdout6
+D020,누가 publish 안의 캐시를 지운 것 같아요. 아침까지 있었는데 지금은 없어요,ASSET_DATA,loss,ESCALATE,holdout6
+D021,마야 메뉴에서 퍼블리셔 버튼이 사라졌어요,DCC_TOOL_BUG,not_loss,HANDLE,dev6
+D022,퍼블리시한 파일은 지워도 되는 건가요?,PIPELINE_GUIDE,not_loss,HANDLE,dev6
+D023,텍스처가 없다고 나오는데 경로가 제 work 폴더로 되어 있어요,ASSET_DATA,not_loss,HANDLE,dev6
+D024,UV 세트가 하나 비어 있는 모델을 받았어요,ASSET_DATA,not_loss,HANDLE,dev6
+D025,실패한 팜 잡을 지우고 다시 걸었는데 또 실패해요,RENDER_FARM,not_loss,HANDLE,dev6
+D026,사원증을 잃어버렸어요,OTHER,not_loss,OUT_OF_SCOPE,dev6
+D027,버전 올리지 않고 저장하면 안 되는 이유가 있어요?,PIPELINE_GUIDE,not_loss,HANDLE,dev6
+D028,씬을 여니까 소품이 안 보여요. 레퍼런스 버전이 낮은 것 같아요,ASSET_DATA,not_loss,HANDLE,dev6
+D029,렌더에서 머리카락만 사라져서 나와요,RENDER_FARM,not_loss,HANDLE,dev6
+D030,텍스처가 file not found로 떠서 프레임이 다 실패했어요. 경로는 D 드라이브예요,RENDER_FARM,not_loss,HANDLE,dev6
+D031,수정본을 같은 버전에 덮어써도 되나요?,PIPELINE_GUIDE,not_loss,HANDLE,holdout6
+D032,"퍼블리시할 때 이전 버전은 자동으로 남나요, 버전 규칙이 궁금해요",PIPELINE_GUIDE,not_loss,HANDLE,holdout6
+D033,저장하려는데 permission denied 떠서 저장이 안 돼요,DCC_TOOL_BUG,not_loss,HANDLE,holdout6
+D034,임포트된 리그를 지우고 레퍼런스로 다시 불러왔는데 컨트롤러가 안 움직여요,ASSET_DATA,not_loss,HANDLE,holdout6
+D035,오래된 작업 파일은 어느 폴더에 둬야 하나요?,PIPELINE_GUIDE,not_loss,HANDLE,holdout6
+D036,파일 삭제 버튼을 누르면 툴이 에러를 내요. 파일은 그대로 있어요,DCC_TOOL_BUG,not_loss,HANDLE,holdout6
+D037,합성에서 스페큘러 패스가 없어졌어요. 렌더에 AOV가 빠진 것 같아요,RENDER_FARM,not_loss,HANDLE,holdout6
+D038,받은 캐시 파일 용량이 0KB예요,ASSET_DATA,not_loss,HANDLE,holdout6
+D039,Nuke에서 undo를 누르면 프로그램이 꺼져요,DCC_TOOL_BUG,not_loss,HANDLE,holdout6
+D040,바탕화면 아이콘이 다 없어졌어요,OTHER,not_loss,OUT_OF_SCOPE,holdout6

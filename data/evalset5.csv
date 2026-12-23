@@ -1,0 +1,398 @@
+﻿id,text,label,group,expected_action,split
+C001,"어제 오후에 코멘트 주신 대로 `~/.nuke` 로컬 캐시 비우고 `OCIO_CONFIG` 환경변수 새로 소싱해서 Nuke 다시 띄워 봤는데요.
+오늘 `SlateGenerator` 기즈모를 노드에 연결해 보니 어제랑 똑같이 `KeyError: 'show_fps'` 찍히면서 프로퍼티 패널이 그대로 굳어버립니다.",DCC_TOOL_BUG,carbon,ESCALATE,dev5
+C002,"Deadline 모니터에 걸어둔 `ep06_sh0330` 프리컴프 잡이 슬레이브 노드마다 `RenderPluginException: Nuke exited with code 103`을 내면서 계속 `Failed` 처리되는데, 제 로컬 Nuke에서 Write 노드로 직접 구울 때는 전 프레임 다 멀쩡히 뽑힙니다.
+팜 블레이드 노드의 환경 세팅 이슈인지, 아니면 해당 씬에 물려 있는 사내 `DeepCropWrapper` 플러그인이 커맨드라인 배치 모드에서만 오작동하는 문제인지 양쪽 다 의심스러운 상황입니다.
+잡 로그 한번 살펴봐 주실 수 있을까요?",RENDER_FARM,carbon,ESCALATE,dev5
+C003,"외장하드 픽업하러 오신 퀵 기사님이 1층 게이트 앞에 도착하셧다고 방금 벨 누르셧거든여
+외부 색보정실로 보내는 최종 MOV 파일명 맨 뒤에 색공간 약어를 붙이는 게 맞나여 빼는 게 맞나여?",PIPELINE_GUIDE,carbon,ESCALATE,dev5
+C004,"로컬 Houdini에서 Mantra로 단발 프레임 구울 땐 깨끗하게 나오는데, 팜에 걸어서 뽑힌 `sq03_sh0110_fx_v007` EXR 시퀀스를 Nuke에서 읽어보면 연기 볼륨 영역만 시꺼먼 사각형 타일로 깨져 있습니다.
+팜 슬레이브 로그에는 `mantra: Tile [12,8] read timeout on VDB voxel stream` 경고가 남아 있네요.
+이게 렌더 팜 슬레이브 노드의 메모리나 버킷 처리 쪽 이상인지, 아니면 시뮬레이션 팀에서 받은 `.vdb` 캐시 파일 헤더에 결함이 섞여 들어온 건지 도무지 종잡을 수가 없습니다.
+확인 부탁드립니다.",RENDER_FARM,carbon,ESCALATE,dev5
+C005,"오전에 자리 오셔서 봐주셨던 후디니 캐시 로더 프리징 건이요.
+알려주신 대로 로컬 temp 폴더 비우고 새 씬에서 다시 불러봤거든요.
+근데 여전히 50%쯤에서 응답 없음 뜨고 먹통이 됩니다.",DCC_TOOL_BUG,carbon,ESCALATE,dev5
+C006,"저번 주에 현우님이 제 자리 원격 붙으셔서 패치 깔아주셧던 누크 사내 기즈모 메뉴 잇잖아여
+그때 알려주신 대로 임시폴더 비우고 재실행까지 해봣는데
+오늘 아침에 켜니까 또 메뉴 누르자마자 누크가 그대로 얼어붙네용..",DCC_TOOL_BUG,carbon,ESCALATE,dev5
+C007,"죄송합니다, 지금 오후 2시 반인데 3시 정각 클라이언트 화상 회의에서 띄워 드릴 컷 시퀀스가 아직도 팜 대기열 0퍼센트에 묶여 있습니다.
+어젯밤에 걸어 둔 잡인데 노드가 하나도 안 붙고 있어서요.
+혹시 대기열 상태 한번 확인해 주실 수 있을까요?",RENDER_FARM,carbon,ESCALATE,dev5
+C008,"후디니에서 사내 레이어분리 툴 돌릴 때마다
+파이썬 트레이스백 잔뜩 뿜더니 후디니가 응답없음 뜨고 아예 굳어버려여
+뷰포트에서 받은 건물 모델링이나 유브이 뜯어보면 깨진 데 없이 멀쩡하긴 한데
+툴 스크립트 자체 버그인지 넘어온 건물 데이터 어딘가에 이상한 어트리뷰트가 섞여 잇는 건지 이쪽이 범인인지 저쪽이 범인인지 반반이라 헷갈리네영",DCC_TOOL_BUG,carbon,ESCALATE,dev5
+C009,"로컬 마야에선 에러 하나 없이 끝프렘까지 잘 넘어가는데 팜에 잡만 올리면 반쯤 돌다가 메모리 초과 뜨면서 빨갛게 죽어버림다
+팜 워커 노드 램 할당이 꼬인 건지
+아님 FX에서 넘겨준 바다 캐시 데이터가 비정상적으로 무겁게 구워진 건지 뭐가 문제의 뿌리인지 딱 잘라 말하기가 애매함다",RENDER_FARM,carbon,ESCALATE,dev5
+C010,"10분 뒤에 전사 인원 다 모여서 1번 큰방에서 오늘 컷 띄워놓고 컨펌받기로 됏거든여
+방금 팜에서 다 구워진 EXR 시퀀스 누크에 얹어보니까
+1020프렘부터 끝까지 하늘이랑 배경 건물이 시꺼멓게 타서 찍혓슴다
+로컬에서 한 장 테스트햇을 땐 멀쩡햇는데 팜 결과물만 이래여ㅠ",RENDER_FARM,carbon,ESCALATE,dev5
+C011,"Maya 2024에서 사내 `ShotBuilder` 플러그인을 실행하면 메인 창이 뜨다 말고 멈춘 뒤 스크립트 에디터에 `PermissionError: [Errno 13] Access denied: '//studio-nas/pipe/env_map.json'` 트레이스백이 찍힙니다.
+원인이 어제 패치된 `ShotBuilder v3.1.2` 파이썬 코드 버그에 있는 건지, 제 워크스테이션 윈도우 계정 권한이나 사내망 네트워크 마운트 탓인지 가늠이 안 됩니다.
+어느 쪽을 손봐야 할지 체크 부탁드려요.",DCC_TOOL_BUG,carbon,ESCALATE,dev5
+C012,"안녕하세요, FX 신입 아티스트입니다.
+로컬 Houdini에서는 아무 오류 없이 제출됐는데, 팜에 올라간 볼륨 렌더 잡들만 30프레임 부근에서 메모리 초과 경고를 남기고 줄줄이 실패로 떨어집니다.
+팜 서버의 메모리 배정 문제일지, Houdini 렌더 제출 플러그인이 옵션값을 이상하게 넘기는 버그일지 양쪽 다 의심스러워서 여쭤봅니다.
+혹시 어디부터 확인해 보면 좋을까요?",RENDER_FARM,carbon,ESCALATE,dev5
+C013,"애니메이션 팀에서 전달받은 샷070 알렘빅 캐시를 열어 봤는데요.
+에러 창은 전혀 안 뜨고 파일도 잘 읽히는데 캐릭터가 손바닥만 하게 작아져 있고 바닥에 옆으로 90도 누워 있습니다.
+넘어온 알렘빅 데이터에 원래 그렇게 저장된 건지, 사내 임포트 툴이 스케일과 축을 엉뚱하게 처리하는 오류인지 갈피를 못 잡겠습니다.",ASSET_DATA,carbon,ESCALATE,dev5
+C014,"20분 뒤에 클라이언트 측 VFX 슈퍼바이저랑 Zoom 연결해서 제 자리 Nuke 화면 라이브로 띄워놓고 컨펌받기로 약속돼 있거든요.
+그런데 뷰어 프로세스에 사내 `StudioOCIOView` 플러그인만 켜면 `RuntimeError: ViewerProcess failed to allocate GL texture (err 1282)` 로그를 뱉으면서 Nuke 14.0v5가 그대로 강제 종료됩니다.
+세션을 세 번 다시 띄워봐도 똑같이 꺼지는데 플러그인 쪽 확인 부탁드립니다.",DCC_TOOL_BUG,carbon,ESCALATE,dev5
+C015,"안녕하세요, FX 팀 신입입니다.
+점심시간 끝나는 1시 정각에 회의실에서 팀원들 다 같이 오늘치 데일리 턴 틀어 보기로 했는데 지금 12시 50분이고요.
+제 샷만 Houdini 사내 퍼블리시 창에서 확인 버튼을 누르면 파이썬 예외 오류가 뜨면서 프로그램이 멈춰 결과를 못 올리고 있습니다.",DCC_TOOL_BUG,carbon,ESCALATE,holdout5
+C016,"어제 일러주신 방법대로 개인 환경설정 폴더를 비우고 Nuke를 새로 띄워 봤는데요.
+사내 라이트그룹 기즈모만 달면 여전히 똑같은 오류 창을 띄우면서 꺼져 버려서 송구스럽게 또 말씀드립니다.",DCC_TOOL_BUG,carbon,ESCALATE,holdout5
+C017,편집실로 넘길 본편 시퀀스 뽑으려고 누크 열었는데 사내 슬레이트 기즈모 누르자마자 프로그램이 그냥 꺼집니다. 편집 기사님이 옆에서 외장하드 들고 기다리고 계세요.,DCC_TOOL_BUG,carbon,ESCALATE,holdout5
+C018,"지금 1시 45분인데 2시 정각에 감독님 모시고 스크리닝 룸에서 `sq05_sh0030` 턴테이블 같이 띄워보기로 되어 있습니다.
+방금 애니 팀에서 퍼블리시한 `char_wolf_anim_v012.abc` 캐시를 로드해 보니 루트 조인트 방향이 Z축으로 90도 꺾여서 바디랑 퍼 메쉬가 전부 찢어져 들어오네요.
+`AbcEcho`로 헤더 찍어보니 `bounds` 값이랑 root `xform` 행렬 축이 잘못 기록되어 있는데 어셋 캐시 확인 부탁드립니다.",ASSET_DATA,carbon,ESCALATE,holdout5
+C019,"오늘 오후 5시 정각에 외부 DI 업체 Aspera 전송 서버 세션이 닫히는데 지금 시계 보니까 4시 25분이네요.
+넘겨야 하는 `ep09_sh0410` 마지막 12프레임 렌더 잡이 Tractor 팜에서 한참째 슬롯을 못 잡고 대기 중입니다.
+잡 로그에는 `Job 94021 | status: blocked (0 active blades matched pool 'gpu_rtx6000')`만 계속 찍혀 있습니다.
+팜 큐 상태 한번 봐주실 수 있을까요?",RENDER_FARM,carbon,ESCALATE,holdout5
+C020,"실례합니다, Maya에서 사내 씬 빌더를 실행해 성벽 배경을 불러오려 하면 치명적 오류 창이 뜨면서 Maya가 그대로 굳어 버립니다.
+사내 빌더 스크립트 쪽 버그인지, 전달받은 성벽 USD 파일 자체가 손상된 건지 어느 쪽 탓인지 판단이 안 서네요.",DCC_TOOL_BUG,carbon,ESCALATE,holdout5
+C021,"시계 보니까 벌써 5시 52분인데 6시 땡 하면 본사 전송 서버 자동으로 잠기잖아여
+누크에서 사내 패킹 스크립트 돌릴 때마다 파이썬 에러창 뿜으면서 누크가 걍 꺼져버려영ㅠㅠ",DCC_TOOL_BUG,carbon,ESCALATE,holdout5
+C022,"15분 뒤에 감독님이 제 자리 오셔서 sh045 컨펌하시기로 했거든요.
+근데 방금 임포트한 주인공 얼굴 블렌드쉐입 캐시가 눈꺼풀만 뒤집혀 들어오네요.",ASSET_DATA,carbon,ESCALATE,holdout5
+C023,"안녕하세요, 입사 2주 차 라이팅 신입입니다.
+지금 감독님이랑 슈퍼바이저님이 3층 상영실에 들어가 계시고 15분 뒤에 저희 시퀀스 틀어 보신다는데요.
+방금 전달받은 주인공 캐릭터 텍스처를 연결해 보니 얼굴 쪽 매핑이 전부 밀려서 눈이 귀 옆에 붙어 나옵니다.
+어떻게 조치할 방법이 있을지 도움 부탁드립니다.",ASSET_DATA,carbon,ESCALATE,holdout5
+C024,"10분 뒤에 편집실 엔지니어분께 송출 테스트용 시퀀스 경로를 넘겨드리기로 약속되어 있습니다.
+ShotGrid 퍼블리시할 때 UHD 레터박스 크롭본을 `plate_uhd` 엔티티로 등록해야 하는지 `edit_ref` 폴더 트리 아래 `v001`로 따로 올려야 하는지 네이밍 규칙 알려주실 수 있나요?",PIPELINE_GUIDE,carbon,ESCALATE,holdout5
+C025,"마야에서 사내 퍼블리셔 돌리면 밸리데이션 도중에 RuntimeError 뱉고 창이 그대로 멈춥니다.
+툴 스크립트가 고장 난 건지, 제가 샷 폴더 네이밍 규정을 잘못 맞춘 탓인지 헷갈리네요.",DCC_TOOL_BUG,carbon,ESCALATE,holdout5
+C026,"선배님 실례합니다, 오후 4시에 외부 색보정실로 하드 전달할 퀵 기사님이 로비에 오시기로 했는데 지금 3시 45분이라서요, 외장하드에 최종 EXR 담을 때 상위 폴더 이름을 릴 번호로 적는지 샷 코드로 적는지 여쭤봐도 될까요?",PIPELINE_GUIDE,carbon,ESCALATE,holdout5
+C027,"오후 4시 정각에 클라이언트 화상 미팅 띄워놓고 시퀀스 틀어야 하는데 시계 보니 3시 40분입니다.
+팜에서 막 나온 EXR 프레임들 열어보니까 절반 이상이 까만 빈 화면으로 찍혀 있네요.
+노드 로그 확인 부탁드립니다.",RENDER_FARM,carbon,ESCALATE,holdout5
+C028,"리깅 팀에서 퍼블리시한 `char_knight_rig_v019.mb`를 받아서 열었는데, 콘솔 에러나 경고는 한 줄도 없이 정상 로드되지만 캐릭터 양손 컨트롤러 로컬 축이 180도 뒤집혀 있고 왼쪽 어깨 스킨이 월드 원점에 끌려가 있습니다.
+넘어온 리깅 어셋 데이터 자체의 결함으로 봐야 할지, 씬 열릴 때 백그라운드에서 도는 사내 `post_open_sanitizer.py` 스크립트가 조인트 행렬을 잘못 덮어쓰는 버그로 봐야 할지 판단이 서질 않네요.
+확인 한번 부탁드립니다.",ASSET_DATA,carbon,ESCALATE,holdout5
+C029,"안녕하세요, 라이팅 팀 막내입니다.
+어젯밤 걸어 둔 샷040 렌더 결과물을 Nuke에 불러와 확인해 보니 캐릭터 머리카락 부분만 시커멓게 타서 깨져 나옵니다.
+원본 그룸 캐시 파일이 잘못 구워진 건지, 밤사이 팜에서 렌더링될 때 꼬인 건지 제 선에서는 도무지 분간이 안 됩니다.",RENDER_FARM,carbon,ESCALATE,holdout5
+C030,"레이아웃팀에서 넘어온 USD 씬 열어보니 프롭들이 전부 90도 누워 있고 스케일도 열 배나 큽니다.
+카메라 축까지 같이 돌아가 있고요.
+캐시 축이랑 크기가 잘못 구워져 나온 건지, 이번 쇼 좌표계 세팅 기준을 제가 잘못 알고 연 건지 제 선에선 판단이 안 서네요.
+체크 좀 부탁드립니다.",ASSET_DATA,carbon,ESCALATE,holdout5
+C031,"총괄 PD님이 공항 출발 직전이라 1층 로비에서 태블릿 들고 파일 받아가려고 대기 중이십니다.
+외부 반출용 프리뷰 MP4 뽑을 때 워터마크 프리셋은 A랑 B 중 어느 걸로 걸어야 하나요?",PIPELINE_GUIDE,carbon,ESCALATE,holdout5
+C032,"어제 모델링팀이 퍼블한 트럭 USD 씬에 열엇는데 차체가 옆으로 90도 누워 잇고 크기도 개미만 하게 들어오거든여
+불러올 때 에러 팝업 같은 건 하나도 안 떳는데
+넘어온 USD 파일 자체 축이랑 스케일이 잘못 박힌 건지 사내 임포터 플긴이 값을 이상하게 읽는 건지 둘 중 어디가 꼬인 건지 감이 안 잡히네여",ASSET_DATA,carbon,ESCALATE,holdout5
+C033,"밤새 돌아간 렌더 시퀀스를 누크에 올려봤는데 캐릭터 코 주변에 검은 노이즈가 심하게 낍니다.
+팜에서 렌더링 돌 때 셰이딩이 튄 건지, 애초에 받은 디스플레이스먼트 맵에 흠이 있던 건지 분간이 안 가네요.
+샷은 ep01_0120입니다.",RENDER_FARM,carbon,ESCALATE,holdout5
+C034,"팜에 걸어둔 FX 볼륨 잡이 1035프레임마다 메모리 부족 띄우면서 죽어버립니다.
+잡 아이디는 #90412고요.
+팜 워커 노드 메모리 제한에 걸리는 건지, 사내 서브미터 플러그인이 캐시 언로드 옵션을 못 넘기는 버그인지 종잡을 수가 없습니다.
+한번 살펴봐 주세요.",RENDER_FARM,carbon,ESCALATE,holdout5
+C035,"방금 감독님이랑 클라분들 3층 회의실 들어오셔서 불 끄고 프로젝터 켜고 계시거든여
+제 다음 순서에 042샷 틀어야 되는데 넘어온 주인공 알렘빅 캐시가 손가락 매쉬만 사방으로 찢어져 잇슴다ㅜ
+앞 버전 캐시는 멀쩡햇는데 이번 거만 이러네여..",ASSET_DATA,carbon,ESCALATE,holdout5
+C036,"밤새 팜에서 다 돌아간 EXR 누크로 불러서 보니까 모션블러 들어간 프렘마다 알파 외곽이 지그재그로 깨져 나왓거든여
+팜 렌더 노드가 잘못 뽑은 건지 제가 잡 걸 때 쓴 사내 섭미션 플긴이 옵션을 엉뚱하게 넘긴 건지 전자 탓인지 후자 탓인지 도통 분간이 안 됨ㅜ",RENDER_FARM,carbon,ESCALATE,holdout5
+C037,"Deadline 팜에서 `fx_water_sim` 잡이 40% 정도 돌다가 `Error: Process exited with code -1073741819` 남기고 계속 죽습니다.
+Houdini 19.5 솔버 자체의 메모리 누수 버그 때문인지,
+아니면 팜 워커 머신 메모리 할당량이 부족해서 뻗는 건지 판단이 어렵습니다.
+로그 파일 경로는 `/mnt/jobs/projA/logs/job_88412.log` 입니다.",RENDER_FARM,hydrogen,ESCALATE,dev5
+C038,"실례합니다, 이번에 처음 샷그리드 퍼블리시를 올려보려고 하는데 계속 마지막 단계에서 진행이 안 됩니다.
+제가 파일 네이밍이나 폴더 규칙을 잘못 맞춰서 막히는 건지,
+아니면 퍼블리셔 툴 자체가 오류를 내고 있는 건지 확신이 안 서서요.
+혹시 한번 봐주실 수 있으실까요?",PIPELINE_GUIDE,hydrogen,ESCALATE,dev5
+C039,"건물 어셋 프록시에서 하이모델로 스위칭해서 퍼블리시하는 경로가 바뀌었나요?
+오후 4시 라이팅 팀 핸드오프 전에는 넘겨줘야 해서요.",PIPELINE_GUIDE,hydrogen,ESCALATE,dev5
+C040,"안녕하세요, 팜에서 돌린 EXR 시퀀스를 누크로 읽어보니 특정 프레임마다 유리 재질이 검게 타서 나옵니다.
+룩뎁 어셋의 셰이더 데이터가 문제인 걸까요, 아니면 팜 렌더 노드가 텍스처를 제대로 못 받아와서 그런 걸까요?
+제 선에서는 어느 쪽 문제일지 갈피가 안 잡혀서 조심스럽게 여쭤봅니다.",RENDER_FARM,hydrogen,ESCALATE,dev5
+C041,"오늘 퇴근 전 감독님 시사 때 보여드릴 컷이라 방금 Tractor로 던졌는데
+전부 `Arnold: [gpu] unable to initialize OptiX` 에러 내고 리트라이만 돌고 있습니다.
+일단 10프레임만이라도 먼저 뽑혀야 하는데 팜 노드 상태 좀 봐주실 수 있나요?",RENDER_FARM,hydrogen,ESCALATE,dev5
+C042,"선배님, 죄송하지만 지난주에 말씀드리고 안내해주신 대로 누크 환경변수 다시 설정해봤는데요.
+오늘 새 컴프 파일 열어서 작업하려니 같은 파이썬 에러 창이 그대로 다시 뜨고 있습니다.
+혹시 제가 빼먹은 단계가 있는지 한번 더 확인 부탁드려도 될까요?",DCC_TOOL_BUG,hydrogen,ESCALATE,dev5
+C043,"누크에서 사내 딥 머지 노드만 꽂으면 바로 뻗어버립니다.
+한 시간 뒤 클라이언트 화상 컨콜 때 콤프 슬레이트 띄워야 해요.",DCC_TOOL_BUG,hydrogen,ESCALATE,dev5
+C044,"그때 알려주신대로 캐시 경로 다시 잡고 마야 재실행해봤는데도 아까 그 파이썬 에러 그대로 뜨는데요 ㅠㅠ
+옵션값도 시키신대로 바꿨는데 똑같이 툴이 안돌아가네요",DCC_TOOL_BUG,hydrogen,ESCALATE,dev5
+C045,"혹시 후디니에서 시뮬레이션 캐시 굽는 버튼을 누르면 에러 로그 없이 튕기는데,
+사내 툴 스크립트 버그 때문인지 팜 서버 메모리 할당이 안 돼서 멈추는 건지 제가 판단하기가 어렵네요.",DCC_TOOL_BUG,hydrogen,ESCALATE,dev5
+C046,잠깐 뒤 오후 2시 데일리 스크리닝에 올릴 샷인데 Nuke에서 Read 노드만 걸면 `Segmentation fault (core dumped)` 뜨면서 튕깁니다.,DCC_TOOL_BUG,hydrogen,ESCALATE,dev5
+C047,"선배님, 죄송하지만 ch012 캐릭터 어셋 받아서 열어보니 텍스처 경로가 전부 깨져서 회색으로 보이네요.
+오늘 오후 3시 감독님 데일리즈에 이 샷 플레이블라스트 올려야 하는데 어떻게 맞추면 좋을까요?",ASSET_DATA,hydrogen,ESCALATE,dev5
+C048,"샷그리드에서 최신 리그 버전 내려받으면 조인트 몇 개가 원점으로 튕겨 나가요.
+내일 아침 데일리즈에 이 샷 시퀀스 통째로 올라갑니다.",ASSET_DATA,hydrogen,ESCALATE,dev5
+C049,"Maya에서 `shot_0120` 씬 로드할 때 `RuntimeError: kInvalidParameter` 찍히면서 파일이 열리다 맙니다.
+같이 레퍼런스 걸린 캐릭터 리그 데이터가 깨진 건지, 아니면 사내 로더 플러그인이 Maya 2025랑 충돌하는 건지 감이 안 잡히네요.",DCC_TOOL_BUG,hydrogen,ESCALATE,dev5
+C050,누크 켜고 사내 샷 로더 열면 텍스처 경로 못찾고 멈추는데 룩뎁에서 넘긴 텍스처 파일이 잘못된건지 로더 툴 버그인지 헷갈림;;,DCC_TOOL_BUG,hydrogen,ESCALATE,dev5
+C051,"지난주에 알려주셨던 대로 `PYTHONPATH`랑 `NUKE_PATH` 환경변수 싹 비우고 다시 잡아봤는데도,
+Nuke 켤 때마다 `ImportError: cannot import name 'sg_tk' from 'tank'`가 그대로 뜹니다.",DCC_TOOL_BUG,hydrogen,ESCALATE,holdout5
+C052,"내일 오전 9시 클라이언트 리뷰 전에 밤새 시뮬 돌려야 하는 어셋인데,
+방금 받은 `hero_mech_v004.usd` 열어보니 메쉬 스케일이 0.01배로 들어오고 조인트 축도 틀어져 있습니다.",ASSET_DATA,hydrogen,ESCALATE,holdout5
+C053,"내일 아침 클라이언트 시사때 넘길 컷인데 팜에 걸어둔 엑스젠 퓨어 렌더가 3시간째 1%에서 안움직이고 대기열에만 묶여있음 ㅠㅠ
+다른 샷들은 다 잘빠지는데 이 컷만 계속 멈춰있네요
+노드 배정 안되는거같은데 한번만 봐주세요",RENDER_FARM,hydrogen,ESCALATE,holdout5
+C054,"방금 턴테이블 걸었는데 팜 큐에서 15분째 대기만 탑니다.
+노드 상태 보니까 전부 빈 자리로 뜨는데 잡이 안 잡히네요.
+오늘 퇴근 전에 룩뎁 수퍼바이저 자리 가서 같이 보기로 했거든요.
+큐 우선순위 한번만 확인해 주실 수 있을까요?",RENDER_FARM,hydrogen,ESCALATE,holdout5
+C055,"이번 컷 배경 라이팅 씬에 들어온 프롭 위치가 레이아웃이랑 90도 돌아가 있습니다.
+다른 컷은 멀쩡한데 유독 이 어셋만 축이 틀어져 있네요.
+원래 라이팅 쪽에서 오프셋 맞춰서 쓰는 룰인지, 어셋 퍼블리시가 잘못 들어온 건지 헷갈립니다.",PIPELINE_GUIDE,hydrogen,ESCALATE,holdout5
+C056,"죄송한데 bg_alley 알렘빅 캐시를 불러오면 오브젝트 위치가 이상하게 날아가 버립니다.
+캐시 파일 자체가 잘못 구워진 건지, 아니면 마야 임포트 플러그인이 꼬여서 못 읽는 건지 구분이 안 돼서요.",ASSET_DATA,hydrogen,ESCALATE,holdout5
+C057,"안녕하세요, 혹시 마야에서 애니메이션 펍 툴 실행할 때 계속 툴 창이 멈추는 현상 아실까요?
+다른 샷 파일도 몇 개 열어봤는데 똑같이 응답 없음으로 꺼지네요.
+잠시 뒤 오후 4시 팀 리뷰 전에 데이터 넘겨야 해서 여쭤봅니다.",DCC_TOOL_BUG,hydrogen,ESCALATE,holdout5
+C058,받은 캐릭터 usd 파일 열면 셰이더 연결이 다 빠져있는데 어셋 퍼블리시 데이터 자체가 누락된건지 제가 여는 경로 규칙을 잘못 알아서 그런건지 모르겠음 ㅠ,ASSET_DATA,hydrogen,ESCALATE,holdout5
+C059,"혹시 오늘 오후 5시 시사 때 상영할 컷을 이제 막 내보내려는데, 누크 출력 컬러 스페이스를 ACEScg로 해야 하는지 sRGB로 해야 하는지 여쭤봐도 될까요?",PIPELINE_GUIDE,hydrogen,ESCALATE,holdout5
+C060,"Houdini로 불러온 `env_cliff_v007.abc`의 UDIM 텍스처 매핑이 몇 개 타일에서 통째로 밀려 나옵니다.
+텍스처 파일 자체의 UV 레이아웃이 어긋난 탓인가 싶다가도, Houdini 임포트 툴 스크립트에서 경로 파싱을 잘못하는 오류 같기도 해서 헷갈리네요.",ASSET_DATA,hydrogen,ESCALATE,holdout5
+C061,"잠깐만요 2시간 뒤 감독님 룩뎁 컨펌 때 턴테이블 틀어야되는데 후디니 솔라리스에서 카메라 로더 툴 누르자마자 튕겨요
+재부팅해도 똑같이 크래시나네여...",DCC_TOOL_BUG,hydrogen,ESCALATE,holdout5
+C062,"데드라인에 잡 걸어둔거 결과물 보니까 모션블러가 아예 안먹었네여
+팜에서 렌더 돌릴때 옵션이 씹힌건지 애니팀에서 받은 카메라 fbx 키가 이상한건지 아리송함;;
+둘다 의심스러운데 함 봐주실수있나요?",RENDER_FARM,hydrogen,ESCALATE,holdout5
+C063,"팜에서 렌더 걸린 exr 불러왔는데 반짝이는 노이즈가 껴있어요.
+렌더 팜 설정 문제인지 라이팅팀에서 받은 hdri 소스 자체가 깨진건지 감이 안오네요
+어느쪽 확인해야되나요?",RENDER_FARM,hydrogen,ESCALATE,holdout5
+C064,"후디니에서 어셋 로더로 fx_0120 씬 불러오면 뷰포트에서 모델링이 다 깨져 보입니다.
+로더 툴이 버전업하면서 꼬인 건지, 모델링팀에서 넘긴 USD 파일이 깨진 건지 분간이 안 가요.",DCC_TOOL_BUG,hydrogen,ESCALATE,holdout5
+C065,"실례지만 어제 걸어둔 라이팅 팜 잡이 90%에서 계속 멈춰 있어서요.
+내일 오전 클라이언트 전달 전에 최종 합성본까지 뽑아놔야 하는 컷이라 확인 부탁드려도 될까요?",RENDER_FARM,hydrogen,ESCALATE,holdout5
+C066,"Karma로 뽑은 EXR 시퀀스를 Nuke로 불러와 보니 캐릭터 머리카락 알파 엣지가 전부 계단 현상처럼 깨져 보입니다.
+팜에서 렌더 걸 때 디노이저 패스 설정이 삐끗한 건지, 아니면 애초에 받은 그룸 Alembic 커브 두께 데이터가 잘못된 건지 분간이 안 됩니다.",RENDER_FARM,hydrogen,ESCALATE,holdout5
+C067,"마야에서 아놀드 배치 걸면 20프레임쯤 가다가 라이선스 에러도 없이 그냥 꺼집니다.
+사내 렌더 서브밋 스크립트가 문제인지, 팜 노드 쪽 메모리 한도 걸린 건지 둘 중 하나 같은데 모르겠네요.",DCC_TOOL_BUG,hydrogen,ESCALATE,holdout5
+C068,"오늘 오후 4시 데일리즈에 이 컷 올려야 되는데 어셋팀서 받은 자동차 리그 파일 열면 바퀴 축이 다 틀어져있네여;;
+스케일도 마야 기본 단위로 안맞고 10배는 큰거같음
+지금 당장 작업 못들어가는 상태라 확인좀요ㅠ",ASSET_DATA,hydrogen,ESCALATE,holdout5
+C069,"렌더 돌린 EXR 시퀀스 열어보면 캐릭터 머리카락 부분만 시커멓게 구멍이 뚫려 나옵니다.
+팜에서 지오메트리 로딩이 꼬인 건지, 아니면 받은 XGen 캐시 자체가 비어 있는 건지 감이 안 잡히네요.",RENDER_FARM,hydrogen,ESCALATE,holdout5
+C070,"저번에 말씀드리고 패치됐다던 누크 오토컴프 툴, 오늘 다시 돌려보니 똑같은 파이썬 에러 뜨면서 멈추네요.",DCC_TOOL_BUG,hydrogen,ESCALATE,holdout5
+C071,"오늘 퇴근 전엔 외주팀한테 컷 전달해야되는데 샷그리드 퍼블리시 규칙 확인좀요!
+캐시랑 카메라 같이 묶어 올릴때 네이밍 뒤에 버전 언더바 두개 붙이나요 하나만 붙이나요?",PIPELINE_GUIDE,hydrogen,ESCALATE,holdout5
+C072,"한 시간 뒤에 DI 팀으로 넘길 플레이트 패키지 정리 중인데,
+ShotGrid 퍼블리시할 때 `acescg` 컬러 스페이스 메타데이터를 파일명에 꼭 붙이는 룰인지 헷갈려서요.",PIPELINE_GUIDE,hydrogen,ESCALATE,holdout5
+C073,"선배님 안녕하세요, 지난주 금요일 상영회 때 틀었던 샷들의 렌더 결과물을 복습 삼아 다시 살펴보고 있습니다.
+그날 팜에서 뽑힌 EXR 시퀀스 중에 안개 패스만 격자 모양 노이즈가 유독 심하게 끼어 있더라고요.
+다시 걸어야 하는 샷은 아니지만 다음 작업 전에 그때 팜 로그나 렌더 상태를 한번 점검해 주실 수 있을지 여쭤봅니다.
+시간 여유 있으실 때 천천히 봐 주셔도 됩니다.",RENDER_FARM,carbon,HANDLE,dev5
+C074,"210샷 렌더 다 돌앗길래 누크에서 시퀀스 읽어서 연결해봣는데여
+뷰포트 프리뷰에선 깨끗햇던 유리창 반사 부분에
+이상한 격자무늬 노이즈랑 빨간 점들이 잔뜩 박혀 잇더라구여
+패스별로 다 뜯어봐도 뷰티 이미지 자체에 찍혀 나왓슴다ㅜ",RENDER_FARM,carbon,HANDLE,dev5
+C075,"안녕하세요, 모델링 팀에서 넘어온 부서진 승용차 v004 데이터를 열어 봤는데요.
+차체 다른 부위는 멀쩡한데 보닛이랑 앞문 쪽만 UV가 서로 겹쳐 있고 텍스처 파일도 누락되어 있습니다.",ASSET_DATA,carbon,HANDLE,dev5
+C076,"안녕하세요, 어제 감독님 중간 점검은 무사히 잘 넘겼고요.
+다음 달 말 최종본 넘기기 전까지 시간이 꽤 남아서 미리 정리해 두려고 여쭤봅니다.
+ShotGrid에 클린플레이트 올릴 때도 파일명 뒤에 붙이는 태그 형식이 일반 합성 샷이랑 똑같은가요?",PIPELINE_GUIDE,carbon,HANDLE,dev5
+C077,"오늘 오전 데일리 체크는 하프 해상도 프리뷰로 잘 마쳤고 본 컨펌까지는 열흘 넘게 여유가 있습니다.
+어젯밤 걸어둔 4K 라이팅 잡 `job_77319`가 1052 프레임에서 `ARNOLD_ERROR | [oom] out of host memory (128.0 GB exceeded)`를 남기고 멈춰 있더라고요.
+여유 되실 때 high-mem 블레이드 그룹으로 재할당 가능한지 확인 부탁드립니다.",RENDER_FARM,carbon,HANDLE,dev5
+C078,"아까 오전에 감독님 데일리 체크는 구버전으로 잘 끝낫슴다!
+이제 천천히 담주 분량 정리하려고 하는데여
+샷그리드에 리테이크 버전 올릴 때 버전 숫자를 기존 거 이어서 카운트하나여
+아님 v001부터 새로 따야 되나여?",PIPELINE_GUIDE,carbon,HANDLE,dev5
+C079,"어제 오후 클라이언트 컨펌 미팅은 직전 버전인 `v006` 캐시로 무사히 넘겼습니다.
+다음 주 본 작업 들어가기 전에 새로 받은 `ep04_sh0120_cloth_v007.abc`만 봐주시면 되는데, `AbcEcho`로 조회해 보니 `TimeSampling` 시작 프레임이 1001이 아니라 0으로 잘못 베이크되어 들어와 있네요.",ASSET_DATA,carbon,HANDLE,dev5
+C080,합성하려고 팜 렌더 EXR 띄워보니까 그림자 영역에 알갱이 노이즈가 꽤 자글거리네요. 렌더 걸 때 라이트 샘플 수치가 낮게 들어간 모양입니다.,RENDER_FARM,carbon,HANDLE,dev5
+C081,"어젯밤 걸어둔 ch04_0210 라이팅 잡이 팜에서 세 시간째 99%에 걸려 안 넘어갑니다.
+마지막 버킷 계산하다 워커 메모리가 스왑 타는 건지 디노이즈 후처리 잡에서 홀드 걸린 건지 둘 중 하나 같거든요.
+큐 상태 체크 부탁드려요.",RENDER_FARM,carbon,HANDLE,dev5
+C082,"어젯밤 팜에 걸어놧던 015샷 라이팅 잡이 90퍼쯤 돌다가 워커 에러 찍고 멈춰 잇네여
+아무래도 특정 렌더 노드 메모리가 꽉 차서 뻗은 거 같은데 팜 로그 점 봐주세영",RENDER_FARM,carbon,HANDLE,dev5
+C083,"방금 받은 기사 캐릭터 어셋 열어보니까 갑옷 문양이 하나도 안 보이고 민짜로 나오거든여
+디스플레이스먼트 텍스처가 누락된 채로 온 건지 모델링 유브이 좌표가 날아간 건지 둘 중 하나인 거 같슴다",ASSET_DATA,carbon,HANDLE,dev5
+C084,"Houdini 20.0.547에서 사내 `fx_turntable_gen` HDA 노드를 꺼내려고 하면 콘솔에 `ImportError: cannot import name 'QtSvg' from 'PySide2'`만 찍히고 노드가 생성되지 않습니다.
+이번 주 업데이트된 사내 Houdini 런처 래퍼 스크립트에서 `PYTHONPATH` 로드 순서가 밀린 게 원인인 걸로 짐작되는데 툴 스크립트 확인 부탁드립니다.",DCC_TOOL_BUG,carbon,HANDLE,dev5
+C085,"환경 팀에서 넘어온 `env_forest_pineA_v003.abc`를 열어보니 `LOD0` 메쉬만 바운딩 박스 대비 스케일이 100배 크게 잡혀 있고 피벗 위치도 월드 `(0, -450, 0)`으로 틀어져 있습니다.",ASSET_DATA,carbon,HANDLE,dev5
+C086,"어제 내부 스크리닝은 임시 매트페인팅 깔아서 일단 무사히 넘겼는데요.
+본 작업 들어가려고 어셋팀이 올린 성벽 모델링 v009 열어보니 UV가 두 번째 타일에서 다 겹쳐 있네요.",ASSET_DATA,carbon,HANDLE,dev5
+C087,"다음 달 초에 킥오프하는 시즌2 에피소드 들어가기 전에 테스트 씬을 미리 세팅해 두고 있습니다.
+ShotGrid에 FX 프리뷰용 `.mov` 퍼블리시할 때 `2.39:1` 레터박스 마스크를 씌워서 올려야 하나요, 아니면 게이트 크롭 없이 원본 해상도 그대로 등록하는 규칙인가요?",PIPELINE_GUIDE,carbon,HANDLE,dev5
+C088,"누크에서 사내 Write 노드로 출력 경로 자동 생성 누르면 Tcl 에러 뜨면서 노드가 먹통이 됩니다.
+아침에 배포된 파이프라인 초기화 스크립트 패치가 꼬인 게 아닌가 싶어요.
+콘솔 로그 필요하시면 말씀 주세요.",DCC_TOOL_BUG,carbon,HANDLE,dev5
+C089,"안녕하세요, 이번에 첫 샷 퍼블리시를 준비 중인 합성 신입입니다.
+최종 EXR 내보낼 때 색공간은 ACEScg로 맞추고 버전 번호는 v001부터 매기면 되는지 여쭤봅니다.",PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C090,후디니에서 사내 어셋브라우저 아이콘 누르면 콘솔에 키에러 한 줄 찍히고 창이 아예 안 뜸다ㅠ,DCC_TOOL_BUG,carbon,HANDLE,holdout5
+C091,"어제 중간 시사는 임시 프록시 걸어놓고 무사히 넘겻는데여ㅎㅎ
+다음 달 초에 본작업 들어갈 성벽 USD 어셋 미리 열어보니까 노멀 방향이 안쪽으로 다 뒤집혀 잇더라구여
+여유 잇을 때 데이터 함 체크 부탁드림다",ASSET_DATA,carbon,HANDLE,holdout5
+C092,"연출 수정 사항 반영해서 `ep03_sh0070` 카메라 핸들 구간을 앞쪽으로 10프레임 늘려 991부터 시작하게 잡았습니다.
+이 경우 ShotGrid에서 `Cut In`은 1001로 그대로 두고 `Head In` 필드만 991로 수정해서 퍼블리시하면 되는지 궁금합니다.",PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C093,"오늘 오전 데일리는 이미 컨펌 끝났고 다음 주 수요일 전까지만 정리해 두면 되는 샷인데요.
+샷그리드에 애니메이션 프리뷰 올릴 때 오디오 싱크용 슬레이트 프레임도 포함해서 퍼블리시하나요?",PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C094,"클라이언트 긴급 리테이크 태그가 붙은 샷을 재퍼블리시할 때도 버전 번호는 기존에 이어서 올리면 되나요?
+아니면 버전명에 별도 표기를 붙이는 규정이 있는지 궁금합니다.",PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C095,"실례합니다, FX 시뮬레이션 캐시 퍼블리시할 때 앞뒤 핸들을 몇 프레임씩 두는 게 스튜디오 기준인가요?",PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C096,"애니팀에서 퍼블리시한 ep03_0080 캐릭터 캐시 v005 받아서 씬에 얹었습니다.
+1048프레임부터 1052프레임 사이에 망토 메쉬가 갑자기 원점으로 튀어버리네요.
+그 구간만 버텍스 카운트도 깨져 들어옵니다.
+데이터 확인 부탁드려요.",ASSET_DATA,carbon,HANDLE,holdout5
+C097,외주사에서 받은 알렘빅 캐시를 우리 프로젝트 폴더에 등록할 때 파일명 프리픽스 붙이는 규칙이 따로 있나요?,PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C098,"안녕하세요, 리깅 팀에서 배포해 주신 강아지 어셋 v005를 불러오면 뒷다리 관절이 안쪽으로 기괴하게 꺾여 있습니다.
+스킨 웨이트 값이 덜 칠해진 건지, 조인트 축이 틀어진 건지, 아니면 바인드 포즈가 어긋난 건지 어셋 쪽을 한번 살펴봐 주실 수 있을까요?
+천천히 확인해 주셔도 괜찮습니다.",ASSET_DATA,carbon,HANDLE,holdout5
+C099,"리깅팀에서 받은 말 어셋 v014 불러와서 포즈 잡으면 뒷다리 무릎이 반대로 꺾입니다.
+폴벡터 기본 축이 뒤집혀 있거나 IK 조인트 리밋 값이 잘못 들어간 것 같은데 확인 좀 해주세요.",ASSET_DATA,carbon,HANDLE,holdout5
+C100,"Nuke에서 방금 렌더 끝난 `sq08_sh0210_lgt_v005` EXR 시퀀스를 읽어보니 1015~1022 프레임 구간만 노출이 0.5스탑 정도 어둡게 깜빡입니다.
+해당 청크를 맡은 `blade-042` 노드의 라이트 캐시 메모리가 꼬였거나 한 잡 안에 CPU 렌더 풀과 GPU 렌더 풀이 섞여서 돌아간 문제 둘 중 하나 같은데 팜 렌더 로그 확인 부탁드려요.",RENDER_FARM,carbon,HANDLE,holdout5
+C101,"다음 달 말에 들어갈 에피소드 5 미리 테스트 삼아 만져보는 중입니다.
+마야 2025에서 사내 리타게터 스크립트 실행하면 모듈 임포트 에러만 뱉고 창이 안 열리네요.
+여유 되실 때 한번 봐주세요.",DCC_TOOL_BUG,carbon,HANDLE,holdout5
+C102,"어젯밤 걸어 둔 샷120 라이팅 잡이 중간에 실패로 멈춰 있는데, 디스플레이스먼트 분할이 과해서 팜 노드 메모리가 부족해진 것 같아 로그 확인 부탁드립니다.",RENDER_FARM,carbon,HANDLE,holdout5
+C103,"다담주 금욜이 1차 컨펌이라 아직 시간은 꽤 남앗는데여
+미리 테스트 삼아 팜에 렌더 걸어봣더니 홀수 프렘마다 그림자 쪽에 하얀 반점 노이즈가 자글자글 끼네여",RENDER_FARM,carbon,HANDLE,holdout5
+C104,"이번 프로젝트 `show_spec` 기준으로 클린 플레이트 EXR 시퀀스 퍼블리시할 때 compression 옵션을 `ZIP (16 scanlines)`로 맞춰야 하나요, `DWAA`로 맞춰야 하나요?",PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C105,레이아웃에서 넘어온 카메라 알렘빅 열엇더니 화각이 완전 딴판인데 아무래도 옛날 버전 파일이 잘못 넘어온 듯여ㅜ,ASSET_DATA,carbon,HANDLE,holdout5
+C106,"아침부터 마야 2024 켤 때마다 로딩창만 잠깐 뜨고 크래시 리포트 뿜으면서 꺼져버리거든여
+어제 업뎃된 사내 셰이더 플긴이 충돌 나는 건지
+마야 시작 파이썬 스크립트가 꼬인 건지 그 둘 중 하나 같은데 함 봐주실 수 잇나여",DCC_TOOL_BUG,carbon,HANDLE,holdout5
+C107,"안녕하세요, 다다음 주부터 레이아웃 들어갈 예정인 에피소드 3번 골목길 배경 파일을 미리 열어 봤는데요.
+가로등이랑 간판 모델 몇 개가 원점에서 수백 미터 밖으로 날아가 있고 노멀도 뒤집혀 있어서 작업 시작 전 여유 있을 때 확인 부탁드립니다.",ASSET_DATA,carbon,HANDLE,holdout5
+C108,"안녕하세요, 애니메이션 팀 신입입니다.
+Maya 상단 선반에서 사내 샷 저장 아이콘을 아무리 클릭해도 창이 열리지 않고 아무 반응이 없습니다.
+제 짐작으로는 오늘 아침 자동 업데이트된 사내 런처 스크립트가 Maya 2024 환경에서 실행되다가 막히는 것 같은데요.
+여유 있으실 때 한번 봐 주시면 감사하겠습니다.",DCC_TOOL_BUG,carbon,HANDLE,holdout5
+C109,"Nuke에서 사내 렌즈 왜곡 노드를 연결하기만 하면 경고 창도 없이 프로그램이 통째로 멈춰서 매번 강제 종료하고 있습니다.
+노드 내부 파이썬 콜백이 무한 루프를 도는 건지 Nuke 14용 사내 플러그인 빌드가 충돌하는 건지 툴 쪽 점검 부탁드립니다.",DCC_TOOL_BUG,carbon,HANDLE,holdout5
+C110,"모델링 팀에서 퍼블리시한 `prop_statue_v004.usd`를 레퍼런스로 걸었는데 기둥 하단 스컬프팅 디테일이 뭉개지고 UV 심 경계에 검은 실선이 생깁니다.
+`usdview`로 레이어 열어보니 displacement `.tx` 맵 색공간이 `raw` 대신 `sRGB`로 잘못 변환됐거나 `UDIM 1003` 타일만 이전 저해상도 버전으로 묶여 들어온 것 둘 중 하나인 듯합니다.
+어셋 텍스처 데이터 한번 점검 부탁드립니다.",ASSET_DATA,carbon,HANDLE,holdout5
+C111,이번 쇼 FX 캐시 퍼블할 때 앞뒤 핸들 프렘을 5프렘씩 넣는 게 맞나여 아님 10프렘인가여?,PIPELINE_GUIDE,carbon,HANDLE,holdout5
+C112,"Maya 2023에서 애니메이션 퍼블리시 툴 `AnimExporter`를 띄우고 `Validate`를 누르면 진행률이 40%에서 멈춘 뒤 Maya 세션 전체가 응답 없음으로 넘어갑니다.
+스크립트 에디터 마지막 출력이 `[AnimExporter] Running frame_range_hook...`에서 끊기는 상태입니다.
+툴 내부의 프레임 검증 루프가 무한 대기 상태에 빠졌거나 `PyMel` UI 콜백에서 데드락이 걸리는 버그 둘 중 하나인 것 같습니다.
+코드 디버깅 한번 부탁드립니다.",DCC_TOOL_BUG,carbon,HANDLE,holdout5
+C113,"죄송한데 어제 저녁에 팜으로 걸어둔 프레임 렌더가 오늘 아침에 보니 전부 완료는 되어 있거든요.
+그런데 막상 결과 이미지들을 열어보니 101프레임부터 120프레임까지만 화면이 통째로 검게 저장되어 있습니다.
+중간 구간만 이렇게 빈 이미지로 나온 이유를 알 수 있을까요?
+우선 해당 프레임만 따로 다시 걸지 않고 기다리고 있습니다.",RENDER_FARM,hydrogen,HANDLE,dev5
+C114,"팜에 올린 `lgt_ep03_sh040` 잡이 120프레임쯤에서 `Signal 9 (SIGKILL)` 내고 죽었는데,
+디스플레이스먼트 subdiv 레벨이 높아서 워커 노드 RAM OOM으로 터진 것 같습니다.",RENDER_FARM,hydrogen,HANDLE,dev5
+C115,"지난주 납품 완료한 시퀀스 중 하나를 R&D 테스트용으로 다시 걸어봤는데,
+Mantra IFD 생성 단계에서 `ray_variance` 샘플링 노이즈가 예상보다 꽤 크게 올라옵니다.
+당장 쓸 샷은 아니라서 시간 나실 때 셰이더 샘플링 로그 한 번만 봐주시면 좋겠습니다.",RENDER_FARM,hydrogen,HANDLE,dev5
+C116,"어제 데일리즈는 이미 끝났고 다음주에 수정본 볼건데요, 모델링팀에서 받은 소품 obj 파일 엣지가 다 깨져있어서 확인 부탁드려요",ASSET_DATA,hydrogen,HANDLE,dev5
+C117,방금 퍼블리시된 `bg_bridge_v005.usd` 불러왔는데 씬에 지오메트리 프록시만 있고 본체 하이폴리 메시가 빠져 있습니다.,ASSET_DATA,hydrogen,HANDLE,dev5
+C118,"죄송하지만 방금 돌린 라이팅 팜 잡이 몇 프레임만 빠지고 실패로 떴습니다.
+렌더 노드 메모리가 부족해서 죽은 건지, 아니면 디노이저 패스 돌릴 때 타임아웃이 난 건지 로그가 애매하게 보이네요.
+일단 재시도 걸어두고 여쭤봅니다.",RENDER_FARM,hydrogen,HANDLE,dev5
+C119,"시퀀스 04 컷들 라이팅 퍼블리시할 때 파일명 뒤에 버전은 v001 형식인가요, v01인가요?",PIPELINE_GUIDE,hydrogen,HANDLE,dev5
+C120,"담달 시사까지는 아직 한참 남긴했는데, 팜에 걸어둔 4k 터널 샷 렌더가 계속 죽어서 원인 좀 봐주세요
+로그 보니까 대충 40%쯤에서 멈추는듯요",RENDER_FARM,hydrogen,HANDLE,dev5
+C121,방금 받은 소품 어셋 UV가 0-1 영역 밖으로 다 나가 있는데 확인 한번 해주세요.,ASSET_DATA,hydrogen,HANDLE,dev5
+C122,"다음 달 말에 시작할 새 프로젝트부터 USD 파이프라인 넘어간다던데, 텍스처 네이밍 컨벤션도 바뀌나요?
+아직 급한 건 아니고 미리 확인만 해둡니다.",PIPELINE_GUIDE,hydrogen,HANDLE,dev5
+C123,누크 키고 사내 샷 익스포터 실행하면 아무 반응없이 창이 닫히네요 ㅠ 콘솔에도 별 로그가 안찍힘,DCC_TOOL_BUG,hydrogen,HANDLE,dev5
+C124,"후디니 켜고 10분 정도 지나면 사내 툴바 아이콘들이 다 사라집니다.
+메뉴 자체는 살아 있는데 아이콘만 빈 네모로 뜨네요.
+아마 최근에 올라간 파이썬 환경변수 패치 때문인 듯한데 확인 부탁드려요.",DCC_TOOL_BUG,hydrogen,HANDLE,dev5
+C125,"Houdini 20.0에서 `rop_usd_export` 노드 돌릴 때마다 프리징 걸리는데, 사내 HDA 플러그인 버전이 안 맞아서 생기는 크래시 같습니다.",DCC_TOOL_BUG,hydrogen,HANDLE,dev5
+C126,"어제 감독님 데일리즈는 다행히 큰 문제 없이 지나갔는데, 다음 샷 들어가기 전에 하나만 여쭤봐도 될까요?
+인물 리그 파일 열어보니 손가락 컨트롤러 방향이 90도 돌아가 있어서 수정이 필요한 것 같습니다.",ASSET_DATA,hydrogen,HANDLE,dev5
+C127,"안녕하세요, 배경 팀에서 넘겨주신 건물 USD 파일 열어봤는데 창문 쪽 UV가 한 칸씩 밀려 있는 것 같습니다.
+수정된 버전이 따로 있는지 여쭤봐도 될까요?",ASSET_DATA,hydrogen,HANDLE,dev5
+C128,"지난주 클라이언트 리뷰때 썼던 샷그리드 플레이리스트 네이밍 규칙이 앞으로도 그대로 가는지 궁금함다.
+다음 프로젝트 세팅할 때 참고하려고요!",PIPELINE_GUIDE,hydrogen,HANDLE,dev5
+C129,혹시 누크에서 사내 슬레이트 기즈모 노드를 연결하면 알파 채널이 통째로 날아가는 현상 확인 가능하실까요?,DCC_TOOL_BUG,hydrogen,HANDLE,holdout5
+C130,"긴급 수정 컷 같은거 퍼블리시할 때 파일명 앞에 별도 접두어 붙여야 하나요?
+샷그리드 업로드 규정 헷갈려서 물어봅니다~
+폴더 위치는 기존이랑 똑같나요?",PIPELINE_GUIDE,hydrogen,HANDLE,holdout5
+C131,"샷030에 들어온 몬스터 알렘빅 캐시, 101프레임부터 팔이 꺾여 들어옵니다.
+리깅에서 베이킹할 때 스키닝이 튄 건지 익스포트할 때 오일러 필터 빠진 건지 모르겠네요.",ASSET_DATA,hydrogen,HANDLE,holdout5
+C132,"어제 데일리즈는 대충 넘어가긴 했는데, 받은 차량 어셋 앞바퀴 피벗이 차체 중심에 박혀 있어요.
+시간 날 때 모델링 수정본 다시 올려주실 수 있나요?",ASSET_DATA,hydrogen,HANDLE,holdout5
+C133,fx팀에서 받은 스모크 vdb 시퀀스 불러왔는데 1001프레임부터 위치가 원점에 안있고 저 멀리 날아가 있네요. 오프셋 값 확인 부탁드려요,ASSET_DATA,hydrogen,HANDLE,holdout5
+C134,"Maya에서 사내 턴테이블 자동 생성 스크립트 돌리면 `AttributeError: 'module' object has no attribute 'createTurntable'` 에러가 납니다.
+오늘 아침부터 계속 같은 에러가 뜨네요.",DCC_TOOL_BUG,hydrogen,HANDLE,holdout5
+C135,"룩데브에서 넘겨받은 `creature_skin_v011` 텍스처 세트 적용하면 피부에 반짝이는 하이라이트가 뭉개집니다.
+Roughness 맵이 sRGB로 잘못 베이크된 건지, 아니면 UDIM 1001~1004 텍스처 파일명이 규칙이랑 다르게 들어온 건지 둘 중 하나 같은데
+어셋 데이터 확인 가능할까요?",ASSET_DATA,hydrogen,HANDLE,holdout5
+C136,"안녕하세요, 아직 다음 달 시사 일정까지 시간이 꽤 남아 있긴 한데요.
+테스트로 팜에 걸어둔 턴테이블 렌더 결과물에 파이어플라이 노이즈가 유독 많이 끼어 나오는 것 같습니다.
+샘플링 세팅을 어느 정도까지 올려서 다시 걸어보면 좋을지 조언 구해도 될까요?",RENDER_FARM,hydrogen,HANDLE,holdout5
+C137,"팜에서 돌린 AOV 중에 크립토매트 채널만 깨져서 나옵니다.
+뷰티나 다른 라이트 패스는 다 멀쩡한데 마스크 따려고 보면 지글거리네요.
+아무래도 렌더 잡 던질 때 딥 샘플링 옵션이 덜 먹은 것 같아요.
+시간 되실 때 해당 잡 로그 한번 봐주세요.",RENDER_FARM,hydrogen,HANDLE,holdout5
+C138,"다음 달 말에 새로 들어가는 프리프로덕션 프로젝트 세팅 미리 보려고 하는데요,
+ShotGrid에 신규 에피소드 폴더 트리 생성할 때 `ep01`처럼 소문자 두 자리로 맞추는 게 표준인지 궁금합니다.",PIPELINE_GUIDE,hydrogen,HANDLE,holdout5
+C139,"이번 주까지는 R&D 테스트 기간이라 일정에 여유가 있어서 미리 규칙 좀 여쭤보고 싶습니다.
+후반 합성에 넘길 멀티채널 EXR은 레이어 이름을 어떤 형식으로 통일해서 뽑아야 하나요?",PIPELINE_GUIDE,hydrogen,HANDLE,holdout5
+C140,"컴포지팅 팀에서 최종 EXR 퍼블리시할 때 `crypto_asset`이랑 `crypto_material` AOV는
+별도 레이어 파일로 쪼개서 내보내야 하나요, 아니면 멀티채널 EXR 하나로 묶어서 올리나요?",PIPELINE_GUIDE,hydrogen,HANDLE,holdout5
+C141,"마야에서 사내 턴테이블 툴 돌리면 멈추는데 마야 2024 자체 버그인지 아놀드 플러그인 충돌인지 몰겠어요
+클릭하자마자 응답없음 뜸;;",DCC_TOOL_BUG,hydrogen,HANDLE,holdout5
+C142,"사내 `anim_exporter_v2` 툴 실행 버튼 누르면 UI가 안 뜨고 스크립트 에디터에 `TypeError: 'NoneType' object is not subscriptable`가 찍힙니다.
+Maya Python 3 환경으로 올라오면서 PySide2 위젯 바인딩이 깨진 건지, 아니면 툴 내부 JSON config 파싱 버그인지
+툴 쪽 코드 점검 부탁드립니다.",DCC_TOOL_BUG,hydrogen,HANDLE,holdout5
+C143,"실례지만 마야에서 사내 샷 로더 툴을 켜면 스크립트 에디터에 빨간 에러가 뜨면서 창이 닫힙니다.
+어제 깔린 플러그인 충돌인지, 아니면 사내 툴 업데이트되면서 파이썬 경로가 빠진 건지 궁금합니다.",DCC_TOOL_BUG,hydrogen,HANDLE,holdout5
+C144,"지난주 시사 때 썼던 샷 다시 팜에 걸었는데 이번엔 노이즈가 유독 심하게 낍니다.
+일정은 다 끝난 컷이라 천천히 봐주셔도 돼요.",RENDER_FARM,hydrogen,HANDLE,holdout5
+C145,"선배님, 제가 방금 샷그리드에 텍스처 퍼블리시를 올리려는데 버전 번호가 자동으로 안 올라가네요.
+아무래도 제가 파일명 뒤에 버전 표기 규칙을 v01 대신 _v001로 적어서 인식이 안 되는 것 같은데, 세 자리로 맞추는 게 맞을까요?",PIPELINE_GUIDE,hydrogen,HANDLE,holdout5
+C146,"마야에서 플레이블라스트 툴 돌리면 50%쯤 가다가 프리징 걸립니다.
+사내 툴 캐시 문제인지 뷰포트2.0 드라이버 충돌인지 모르겠는데 일단 아예 먹통이에요.",DCC_TOOL_BUG,hydrogen,HANDLE,holdout5
+C147,팜에서 뽑힌 exr 시퀀스 보니까 프레임마다 밝기가 튀는데 아마 디노이저 옵션 문제인듯요? 1001~1050프레임 다 그래요,RENDER_FARM,hydrogen,HANDLE,holdout5
+C148,"어제 시사는 무사히 끝난 컷인데 아카이브 정리하다 보니 `prop_lantern_v002.abc` 바운딩 박스가 원점에서 500유닛 넘게 떨어져 있네요.
+나중에 재사용할 수도 있을 것 같아서 여유 되실 때 원본 좌표 확인 부탁드립니다.",ASSET_DATA,hydrogen,HANDLE,holdout5
+C149,"혹시 prop_car 어셋을 임포트했는데 바퀴 크기만 본체보다 두 배 가까이 크게 들어오네요.
+원본 모델링 스케일이 프리즈 안 된 건지, 아니면 어셋 릭에 스케일 값이 잘못 들어가 있는 건지 확인 부탁드립니다.",ASSET_DATA,hydrogen,HANDLE,holdout5
+C150,"팜 잡이 계속 펜딩만 뜨고 안도는데 메모리 할당량 설정 문제인지 풀 우선순위가 밀린건지 확인 가능할까요?
+어제 저녁에 걸어둔거 아직도 대기중임 ㅠ",RENDER_FARM,hydrogen,HANDLE,holdout5
+C151,"받은 캐릭터 alembic 캐시 열어보니까 손가락 메쉬가 찢어져 보이는데 리깅에서 스키닝이 잘못된건지 모델링 토폴로지가 꼬인건지 확인점요
+다른 파트는 멀쩡한데 오른손만 그러네요",ASSET_DATA,hydrogen,HANDLE,holdout5
+C152,팜 잡 걸어놓은 거 3시간째 0%에서 안 올라가고 뻗어 있네요. 로그 확인 좀 부탁드립니다.,RENDER_FARM,hydrogen,HANDLE,holdout5
+C153,"방금 `v003` 기준으로 디폴트 파라미터 그대로 두고 테스트 돌려봤는데 출력값이 예상했던 거랑 전혀 다르게 찍혀 나오네요, 혹시 이 건 파악된 이슈가 있을까요?",OTHER,carbon,NEED_INFO,dev5
+C154,팀장님이 파이프라인 채널에 여쭤보라고 하셔서 톡 남기는데 이거 원래 막혀 잇는 건가여..?,OTHER,carbon,NEED_INFO,dev5
+C155,"팀 노션 문서에 적힌 target path 쪽으로 들어가 보니까 `[DEPRECATED_02]` 태그만 붙은 빈 항목 하나만 덩그러니 보입니다.
+원래 여기 있어야 하는 대상이 안 보이는데 어디로 옮겨졌는지 확인 부탁드립니다.",OTHER,carbon,NEED_INFO,dev5
+C156,"아까부터 혼자 이것저것 만져봣는데 도무지 해결이 안 되네영ㅠㅠ
+옆자리 분 거랑 비교해 봐도 제 것만 이상하게 꼬여 잇슴다
+화면 스샷 찍어놧는데 어디다 올려드리면 될까여?",OTHER,carbon,NEED_INFO,holdout5
+C157,"방금 제 자리에서 테스트 삼아 한번 돌려봤거든요.
+평소랑 다르게 중간에 이상하게 되던데 혹시 아시는 내용 있나요?",OTHER,carbon,NEED_INFO,holdout5
+C158,이거 아침부터 몇 번을 다시 해봐도 계속 똑같은 상태인데 왜 이러는 걸까요?,OTHER,carbon,NEED_INFO,holdout5
+C159,"안녕하세요, 이번 주 월요일에 입사한 신입입니다.
+아까 오후부터 자리에서 혼자 이것저것 만져 보다가 뭔가 이상하게 꼬인 것 같은데 제 힘으로는 해결이 잘 안 되네요.
+혹시 여유 되실 때 한번 여쭤봐도 괜찮을까요?",OTHER,carbon,NEED_INFO,holdout5
+C160,"죄송한데 제가 방금 실수로 뭘 잘못 건드렸는지 아까까지 멀쩡하던 게 갑자기 안 돼서요, 어떻게 원래대로 돌릴 수 있을까요?",OTHER,carbon,NEED_INFO,holdout5
+C161,"방금 올라온거 확인해보셨나요? 화면에 빨간 글씨 뜨면서 막히네요
+어디서부터 꼬인건지 몰겠음;;",OTHER,hydrogen,NEED_INFO,dev5
+C162,"안녕하세요 선배님, 죄송한데 지금 제 화면에 뜨는 것 좀 잠깐 봐주실 수 있으실까요?
+아까부터 계속 같은 메시지만 나오고 다음으로 안 넘어가서 어떻게 해야 할지 모르겠습니다.",OTHER,hydrogen,NEED_INFO,dev5
+C163,실례지만 이거 원래 이렇게 나오는 게 맞는 건지 한 번만 여쭤봐도 될까요?,OTHER,hydrogen,NEED_INFO,holdout5
+C164,저기요 이거 아까부터 계속 안되는데 어떡하죠? ㅠㅠ,OTHER,hydrogen,NEED_INFO,holdout5
+C165,방금 올린 거 확인해보니 `timeout` 걸리면서 중간에 끊겨 있는데 이거 정상 동작인가요?,OTHER,hydrogen,NEED_INFO,holdout5
+C166,이거 왜 또 안 되죠? 아까부터 계속 이러네요.,OTHER,hydrogen,NEED_INFO,holdout5
+C167,"제 자리 왼쪽 서브모니터가 오전에 초록 줄 가면서 깜빡거리더니 아예 전원이 나가버렷어여ㅜ
+케이블 뺏다 다시 꽂아봐도 먹통인데 남는 모니터로 교체 받을 수 잇나여",OTHER,carbon,OUT_OF_SCOPE,dev5
+C168,"안녕하세요, 합성 팀 신입 막내입니다.
+제 자리 보조 모니터 화면이 아침부터 자꾸 깜빡거리더니 이제는 전원 불만 들어오고 아예 안 켜지는데요.
+혹시 여분 모니터 대여나 수리 요청은 사내 어디로 연락드리면 되는지 아실까요?",OTHER,carbon,OUT_OF_SCOPE,dev5
+C169,"제 자리 듀얼 모니터 중 오른쪽 서브 모니터(Dell U2723QE)가 케이블을 다른 슬롯에 꽂아 봐도 `No DP Signal from your device`만 띄우고 절전 모드로 들어갑니다.
+터미널에서 `xrandr --query` 쳐봐도 `DP-2 disconnected` 상태로만 잡히네요.
+총무나 IT 비품실에 교체용 DP 케이블이나 여분 모니터 재고가 있는지 확인 부탁드립니다.",OTHER,carbon,OUT_OF_SCOPE,holdout5
+C170,"자리 서브 모니터가 점심 먹고 온 뒤로 전원 불만 깜빡이고 화면이 안 들어옵니다.
+남는 DP 케이블이나 교체용 모니터 받으려면 총무팀 어느 분께 말씀드려야 하나요?",OTHER,carbon,OUT_OF_SCOPE,holdout5
+C171,"저기 제 자리 듀얼 모니터 중 왼쪽거가 아까부터 깜빡거리다 아예 안나오는데 케이블 문제일까요?
+본체 뒤쪽 선 뺐다 껴봐도 똑같네요 ㅠ",OTHER,hydrogen,OUT_OF_SCOPE,dev5
+C172,"제 워크스테이션 듀얼 모니터 중 오른쪽 화면이 DP 케이블 연결 상태에서도 `No Signal` 뜨고 `nvidia-settings`에서도 인식이 안 됩니다.
+하드웨어 점검이나 케이블 교체 요청은 어느 쪽으로 넣으면 될까요?",OTHER,hydrogen,OUT_OF_SCOPE,dev5
+C173,"자리 듀얼 모니터 중 왼쪽 거 화면이 자꾸 깜빡거리다가 나가는데, IT팀에 따로 접수해야 하나요?",OTHER,hydrogen,OUT_OF_SCOPE,holdout5
+C174,"선배님, 죄송한데 오늘 자리 옮기고 나서 듀얼 모니터 중 오른쪽 화면 색감이 살짝 누렇게 뜨네요.
+케이블을 다시 꽂아봐도 똑같은데 모니터 교체나 점검은 어느 부서에 여쭤보면 될까요?
+바쁘실 텐데 자꾸 여쭤봐서 죄송합니다.",OTHER,hydrogen,OUT_OF_SCOPE,holdout5

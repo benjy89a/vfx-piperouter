@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from .client import get_client
-from .config import ANSWER_MODEL
+from .config import ANSWER_MODEL, CONTRADICTION_QUESTION, DECISION_MODEL
 
 MANUAL_DIR = Path(__file__).parent.parent / "manuals"
 
@@ -83,16 +83,51 @@ def manual_items(route: str) -> dict[str, str]:
     return dict(re.findall(r"^- \[(\w-\d+)\] (.+)$", load_manual(route), re.M))
 
 
-# 경로, 샷 코드, 버전, 프레임처럼 근거에 그대로 있어야 하는 값
-VALUE = re.compile(r"/[A-Za-z][\w/.-]*|\b[A-Z]{2,}_\d{3,}\b|\bv\d{2,}\b|\d{2,}")
+# 근거에 있어야 하는 값. 뒤의 것이 앞의 것에 포함되므로 찾은 값은 지우고 다음 종류를 찾는다
+ITEM_ID = re.compile(r"\b[A-Z]-\d+\b")
+PATH = re.compile(r"/[A-Za-z](?:[A-Za-z0-9_/.-]|<[^<>\s]+>)*")      # "/publish/에"의 조사는 경로가 아니다
+SHOT = re.compile(r"(?<![A-Za-z0-9])[A-Z]{2,}_\d{3,}(?!\d)")
+VERSION = re.compile(r"(?<![A-Za-z0-9])v(\d+)")
+NUMBER = re.compile(r"\d+")
+COUNT_WORDS = {"한": 1, "두": 2, "세": 3, "네": 4, "다섯": 5}      # 매뉴얼의 "세 자리"를 "3자리"로 써도 같은 값이다
+
+
+def _numbers(s: str) -> set[int]:
+    words = re.findall(rf"(?<![가-힣])({'|'.join(COUNT_WORDS)})\s", s)
+    return {int(n) for n in NUMBER.findall(s)} | {COUNT_WORDS[w] for w in words}
+
+
+def _fill_departments(manual: str) -> str:
+    """/work/<부서>/ 같은 자리 표시를 매뉴얼에 적힌 부서 이름으로 풀어 쓴 경로 목록."""
+    m = re.search(r"부서 이름은 ([\w, ]+?)[를을]", manual)
+    names = m.group(1).split(", ") if m else []
+    return " ".join(p.replace("<부서>", n) for p in PATH.findall(manual) if "<부서>" in p for n in names)
 
 
 def ungrounded(result: dict, route: str, text: str) -> list[str]:
     """결과에는 있지만 매뉴얼과 문의 어디에도 없는 값과 항목 번호를 찾는다."""
-    source = load_manual(route) + "\n" + text
+    manual = load_manual(route)
+    source = f"{manual}\n{text}\n{_fill_departments(manual)}"
+    asked = _numbers(text)
+    # 항목 번호 [P-5]의 5나 예시 샷 코드 ABC_0010의 10은 "5프레임", "10프레임"의 근거가 아니다
+    known = _numbers(SHOT.sub(" ", ITEM_ID.sub(" ", manual))) | asked
     body = " ".join(_strings({k: v for k, v in result.items() if k != "evidence"}))
-    bad = {v for v in (m.rstrip("/.-") for m in VALUE.findall(body)) if v not in source}
-    bad |= set(result["evidence"]) - manual_items(route).keys()
+    items = manual_items(route).keys()
+    bad = set()
+
+    def take(pattern, ok):
+        nonlocal body
+        bad.update(m.group().rstrip("/.-") for m in pattern.finditer(body) if not ok(m))
+        body = pattern.sub(" ", body)
+
+    take(ITEM_ID, lambda m: m.group() in items)
+    take(PATH, lambda m: m.group().rstrip("/.-") in source)
+    take(SHOT, lambda m: m.group() in source)
+    # 문의에 "버전 3"이 있고 매뉴얼에 v### 형식이 있으면 v003이나 다음 버전 v004로 쓸 수 있다
+    take(VERSION, lambda m: m.group() in source or (
+        "v###" in manual and len(m[1]) == 3 and bool({int(m[1]), int(m[1]) - 1} & asked)))
+    take(NUMBER, lambda m: int(m.group()) in known)
+    bad |= set(result["evidence"]) - items
     if not result["evidence"]:
         bad.add("근거 항목 없음")
     return sorted(bad)
@@ -106,12 +141,43 @@ def _strings(x):
             yield from _strings(v)
 
 
-def handle(route: str, text: str) -> dict:
+def contradiction(result: dict, route: str, text: str) -> float:
+    """안내 가운데 하나라도 매뉴얼과 뜻이 어긋날 확률. 값은 맞아도 뜻이 반대인 답을 잡는다. 예: "덮어써도 됩니다"."""
+    manual = load_manual(route)
+    parts = [p for p in _parts(result) if p.strip("` .\n") not in manual]     # 매뉴얼을 그대로 옮긴 예시는 묻지 않는다
+    if not parts:
+        return 0.0
+    guide, choices = CONTRADICTION_QUESTION["guide"], CONTRADICTION_QUESTION["choices"]
+    r = get_client().decisions.create(
+        model=DECISION_MODEL,
+        input=f"[매뉴얼]\n{manual}\n\n[문의]\n{text}",
+        questions=[{"type": "choice", "name": f"part{i}", "instructions": f"{guide}\n\n[안내]\n{part}",
+                    "choices": [{"value": k, "description": v} for k, v in choices.items()]} for i, part in enumerate(parts)])
+    answers = [a for a in r.answers if a.type == "choice"]
+    if len(answers) < len(parts):
+        raise ValueError("답변을 검사하지 못함")
+    return max(p.probability for a in answers for p in a.probabilities if p.value == "CONFLICT")
+
+
+def _parts(result: dict) -> list[str]:
+    """검사할 단위. 한꺼번에 물으면 맞는 안내 사이에 낀 틀린 안내 하나를 놓친다."""
+    parts = []
+    for k, v in result.items():
+        if k in ("evidence", "questions", "missing_info", "severity") or not v:
+            continue                  # 정보를 요청하는 칸은 매뉴얼과 어긋날 수 없다
+        parts += [" ".join(_strings(x)) for x in v] if isinstance(v, list) else [v]
+    return parts
+
+
+def handle(route: str, text: str, problem: str | None = None) -> dict:
     schema, task = HANDLERS[route]
+    system = COMMON.format(task=task, manual=load_manual(route))
+    if problem:
+        system += f"\n\n[다시 쓰는 이유]\n앞서 만든 답변은 검사에서 걸렸다. 같은 문제가 없게 매뉴얼에 맞춰 새로 쓴다.\n{problem}"
     r = get_client().responses.parse(
         model=ANSWER_MODEL,
         reasoning={"effort": "low"},
-        input=[{"role": "system", "content": COMMON.format(task=task, manual=load_manual(route))},
+        input=[{"role": "system", "content": system},
                {"role": "user", "content": text}],
         text_format=schema,
     )

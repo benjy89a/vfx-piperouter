@@ -25,6 +25,7 @@ button:hover{border-color:var(--dim)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .samples{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
 .samples button{font-size:14px}
+.samples small{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
 .go{width:100%;margin-top:20px;padding:12px;background:var(--accent);border-color:var(--accent);color:#1d1607;font-weight:700}
 .go:hover{border-color:#fff}.go:disabled{opacity:.55;cursor:wait}
 input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 0}
@@ -75,6 +76,7 @@ th{width:92px;color:var(--dim);font-weight:400;font-size:14px}.missing{color:var
       <textarea id="text" placeholder="예: 렌더 돌렸는데 텍스처가 검게 나와요" required></textarea>
       <div class="count" id="count"></div>
       <h2>예시로 채우기</h2>
+      <p class="hint">같은 버튼을 다시 누르면 다른 문의가 나옵니다.</p>
       <div class="samples" id="samples"></div>
       <label for="threshold">확신도 커트라인 <output id="tval"></output></label>
       <input type="range" id="threshold" min="0" max="1" step="0.05">
@@ -101,14 +103,57 @@ const list = (items, tag = "ul") => el(tag, {}, items.map(t => el("li", {textCon
 const block = (title, items) => items?.length ? [el("h3", {textContent: title}), list(items)] : [];
 const pct = v => Math.round(v * 100) + "%";
 
+// 버튼을 누를 때마다 다음 문의로 바뀐다
 const SAMPLES = {
-  "어셋 문제": "애니메이션 캐시를 불러왔는데 중간부터 캐릭터가 멈춰 있어요",
-  "툴 버그": "Maya 2025에서 퍼블리셔 버튼 누르면 이렇게 떠요\nTraceback (most recent call last):\n  File \"publisher.py\", line 42, in publish\nAttributeError: 'NoneType' object has no attribute 'name'",
-  "렌더 장애": "팜 렌더가 메모리 초과로 계속 죽어요. 털 많은 캐릭터 샷입니다",
-  "규정 질문": "퍼블리시할 때 파일 이름 규칙이 어떻게 되나요?",
-  "섞인 문의": "캐릭터 어셋 버전도 이상한 것 같고 퍼블리시 툴도 자꾸 꺼져요. 어느 쪽 문제인지 모르겠어요",
-  "긴급 문의": "마감 1시간 전인데 렌더가 하나도 안 나와요",
-  "범위 밖": "모니터 하나 더 신청하려면 어디에 말해야 하나요?",
+  "어셋 문제": [
+    "애니메이션 캐시를 불러왔는데 중간부터 캐릭터가 멈춰 있어요",
+    "소품 모델을 받았는데 다른 어셋보다 100배는 커요",
+    "얼굴 텍스처가 일부 타일만 비어 있어요. UDIM 쓰는 캐릭터입니다",
+    "받은 의자 모델이 지난주에 승인된 디자인이랑 달라요. 예전 버전 같아요",
+    "리그를 불러오니까 컨트롤러 이름 앞에 네임스페이스가 두 번 붙어 있어요",
+  ],
+  "툴 버그": [
+    "Maya 2025에서 퍼블리셔 버튼 누르면 이렇게 떠요\nTraceback (most recent call last):\n  File \"publisher.py\", line 42, in publish\nAttributeError: 'NoneType' object has no attribute 'name'",
+    "마야 어셋 로더 창이 하얗게만 뜨고 아무 버튼도 안 나와요",
+    "Nuke 15에서 사내 기즈모를 불러오면 바로 프로그램이 꺼집니다",
+    "RuntimeError: Plug-in, \"rigTools\", was not found on MAYA_PLUG_IN_PATH\n마야 켤 때마다 이 에러가 나요",
+    "후디니 셸프에 있는 캐시 익스포트 버튼을 누르면 ImportError가 떠요",
+  ],
+  "렌더 장애": [
+    "팜 렌더가 메모리 초과로 계속 죽어요. 털 많은 캐릭터 샷입니다",
+    "렌더 돌렸는데 옷 텍스처만 검게 나와요. 뷰포트에서는 멀쩡해요",
+    "팜에 건 잡에서 1033, 1047 프레임만 실패했어요",
+    "실내 샷 렌더에 하얀 점이 튀어요. 전체 샘플을 올리면 될까요?",
+    "EXR을 누크에서 열었더니 렌더뷰에서 본 것보다 색이 물 빠져 보여요",
+  ],
+  "규정 질문": [
+    "퍼블리시할 때 파일 이름 규칙이 어떻게 되나요?",
+    "샷 시작 프레임은 몇 번이고 핸들은 몇 프레임 줘야 하나요?",
+    "이미 퍼블리시한 버전을 고쳤는데 같은 번호로 덮어써도 되나요?",
+    "리뷰 요청할 때 ShotGrid 상태를 뭘로 바꿔야 해요?",
+    "최종 렌더는 어떤 포맷이랑 컬러스페이스로 내야 하나요?",
+  ],
+  "섞인 문의": [
+    "캐릭터 어셋 버전도 이상한 것 같고 퍼블리시 툴도 자꾸 꺼져요. 어느 쪽 문제인지 모르겠어요",
+    "렌더에 구멍이 뚫려 나오는데 모델이 잘못 온 건지 렌더 설정 문제인지 모르겠어요",
+    "로더에 제 파일이 안 떠요. 툴 버그인가요, 아니면 제가 이름 규칙을 틀린 건가요?",
+    "받은 리그가 깨져 있고, 팜에 걸어 둔 다른 샷 렌더도 실패했어요",
+    "익스포터가 에러를 내는데, 파일 버전은 몇 자리로 쓰는지도 같이 알려 주세요",
+  ],
+  "긴급 문의": [
+    "마감 1시간 전인데 렌더가 하나도 안 나와요",
+    "오늘 납품인데 퍼블리셔가 TypeError를 내면서 멈췄어요",
+    "세 번째 문의입니다. 군중 캐시가 아직도 비어 있어요",
+    "곧 감독님 오시는데 샷 텍스처가 전부 핑크색이에요",
+    "어제도 문의드렸는데 로더가 여전히 안 열려요. 지금 바로 봐 주세요",
+  ],
+  "범위 밖": [
+    "모니터 하나 더 신청하려면 어디에 말해야 하나요?",
+    "올해 연차가 며칠 남았는지 어디서 확인해요?",
+    "재택 중인데 VPN 접속이 안 돼요",
+    "타블렛 펜이 인식이 안 돼요. 케이블을 바꿔도 똑같아요",
+    "복지 포인트는 어디에 쓸 수 있어요?",
+  ],
 };
 const VERDICT = {HANDLE: "바로 처리했습니다", ESCALATE: "담당 TD에게 넘깁니다", OUT_OF_SCOPE: "범위 밖이라 안내 후 종료합니다", NEED_INFO: "내용을 더 알려 주세요"};
 const RESULT_TITLE = {ASSET_DATA: "어셋 점검 체크리스트", DCC_TOOL_BUG: "TD 전달용 버그 티켓", RENDER_FARM: "렌더 1차 조치 가이드", PIPELINE_GUIDE: "위키 답변"};
@@ -140,7 +185,7 @@ const RENDER = {
 let routes = {}, maxChars = 2000;
 
 function path(d) {
-  const classified = d.route != null, handled = d.action === "HANDLE", tried = handled || (d.action === "ESCALATE" && classified && /매뉴얼에 없는|만들지 못해/.test(d.reason));
+  const classified = d.route != null, handled = d.action === "HANDLE", tried = handled || (d.action === "ESCALATE" && classified && /근거 검사|만들지 못해/.test(d.reason));
   const node = (t, on) => el("li", {textContent: t, className: on ? "on" : "off"});
   const wire = on => el("i", {className: on ? "on" : ""});
   const p = el("ol", {className: "path"}, node("classify", classified), wire(classified), node("gate", true), wire(tried), node("handler", tried));
@@ -154,7 +199,7 @@ function show(d) {
   card.style.setProperty("--state", `var(--${d.action})`);
   if (d.error) card.append(el("p", {className: "error", textContent: d.error}));
   if (d.route) {
-    const facts = [["고른 범주", d.route_name], ["확신도", pct(d.confidence)], ["커트라인", pct(d.threshold)], ["섞인 문의일 확률", pct(d.mixed)], ["걸린 시간", d.elapsed + "초"]];
+    const facts = [["고른 범주", d.route_name], ["확신도", pct(d.confidence)], ["커트라인", pct(d.threshold)], ["섞인 문의일 확률", pct(d.mixed)], ["급하거나 반복일 확률", d.urgent == null ? "-" : pct(d.urgent)], ["내용이 부족할 확률", pct(d.unclear)], ["파일을 잃은 사고일 확률", pct(d.damage)], ["걸린 시간", d.elapsed + "초"]];
     card.append(el("dl", {className: "facts"}, facts.map(([k, v]) => el("div", {}, el("dt", {textContent: k}), el("dd", {textContent: v})))),
       el("h2", {textContent: "범주별 확률"}),
       ...Object.entries(routes).map(([k, name]) => {
@@ -183,7 +228,14 @@ const notice = (title, text, cls) => $("out").replaceChildren(el("section", {}, 
 
 const sync = () => { $("tval").textContent = pct($("threshold").value); $("count").textContent = `${$("text").value.length} / ${maxChars}`; };
 $("text").oninput = $("threshold").oninput = sync;
-$("samples").append(...Object.entries(SAMPLES).map(([k, v]) => el("button", {type: "button", textContent: k, onclick() { $("text").value = v; sync(); }})));
+$("samples").append(...Object.entries(SAMPLES).map(([k, v]) => {
+  let i = -1;
+  const n = el("small");
+  const label = () => { n.textContent = ` ${i + 1}/${v.length}`; };
+  const b = el("button", {type: "button", onclick() { i = (i + 1) % v.length; label(); $("text").value = v[i]; sync(); }}, k, n);
+  label();
+  return b;
+}));
 
 $("form").onsubmit = async e => {
   e.preventDefault();

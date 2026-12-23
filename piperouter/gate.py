@@ -1,7 +1,7 @@
 """2단계 gate: 분류 결과를 처리할지, 넘길지, 끝낼지 정한다. 모델을 부르지 않는 순수 규칙이다."""
 import re
 
-from .config import EMPTY_PATTERN, ESCALATE_PATTERNS, MIXED_THRESHOLD, THRESHOLD
+from .config import DAMAGE_THRESHOLD, EMPTY_PATTERN, ESCALATE_PATTERNS, MIXED_THRESHOLD, THRESHOLD, UNCLEAR_THRESHOLD, URGENT_THRESHOLD
 
 
 def needs_info(text: str) -> bool:
@@ -18,10 +18,18 @@ def forced_reason(text: str) -> str | None:
     return None
 
 
-def gate(route: str, confidence: float, text: str, threshold: float = THRESHOLD, mixed: float = 0.0) -> tuple[str, str]:
-    """(action, reason). 순서가 곧 정책이다: 긴급·반복 → 확신도 → 섞인 문의 → 범위 밖 → 처리."""
-    if reason := forced_reason(text):
-        return "ESCALATE", reason
+def gate(route: str, confidence: float, text: str, threshold: float = THRESHOLD, mixed: float = 0.0,
+         urgent: float | None = None, unclear: float = 0.0, damage: float = 0.0) -> tuple[str, str]:
+    """(action, reason). 순서가 곧 정책이다: 긴급·반복 → 데이터 손실 → 내용 부족 → 확신도 → 섞인 문의 → 범위 밖 → 처리."""
+    if urgent is None:                # 물어보지 않았거나 답을 받지 못했다
+        if reason := forced_reason(text):
+            return "ESCALATE", reason
+    elif urgent >= URGENT_THRESHOLD:
+        return "ESCALATE", f"급하거나 반복된 문의일 확률 {urgent:.2f}"
+    if damage >= DAMAGE_THRESHOLD:
+        return "ESCALATE", f"파일이 지워지거나 덮어써진 사고일 확률 {damage:.2f}"
+    if unclear >= UNCLEAR_THRESHOLD:
+        return "NEED_INFO", f"무엇에 관한 문의인지 드러나지 않을 확률 {unclear:.2f}"
     if confidence < threshold:
         return "ESCALATE", f"확신도 {confidence:.2f}로 기준 {threshold:.2f} 미만"
     if mixed >= MIXED_THRESHOLD:

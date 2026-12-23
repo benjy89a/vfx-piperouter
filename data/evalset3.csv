@@ -1,0 +1,101 @@
+﻿id,text,label,group,expected_action,split
+W001,주말 동안 걸어 둔 렌더가 출근해 보니 다 에러로 끝나 있네요,RENDER_FARM,피해가 크지만 급하지 않음,HANDLE,dev3
+W002,샷 하나가 통째로 렌더 실패했어요. 로그에는 out of memory라고 나옵니다,RENDER_FARM,피해가 크지만 급하지 않음,HANDLE,holdout3
+W003,리그 빌더 스크립트가 아예 안 돌아가서 작업을 못 하고 있어요. TypeError 나옵니다,DCC_TOOL_BUG,피해가 크지만 급하지 않음,HANDLE,dev3
+W004,마야가 사내 익스포터만 쓰면 매번 강제 종료돼요,DCC_TOOL_BUG,피해가 크지만 급하지 않음,HANDLE,dev3
+W005,받은 캐시가 전부 0KB라서 하나도 안 열려요,ASSET_DATA,피해가 크지만 급하지 않음,HANDLE,holdout3
+W006,군중 어셋이 전부 원점에 몰려 있어요 방향도 뒤집혀 있고요,ASSET_DATA,피해가 크지만 급하지 않음,HANDLE,holdout3
+W007,팜에 건 200프레임이 모조리 분홍색으로 나왔습니다,RENDER_FARM,피해가 크지만 급하지 않음,HANDLE,dev3
+W008,누크 켜자마자 사내 툴 로딩하다가 죽어요 어떤 스크립트를 열어도요,DCC_TOOL_BUG,피해가 크지만 급하지 않음,HANDLE,dev3
+W009,새로 받은 캐릭터 텍스처가 하나도 안 붙어 있습니다,ASSET_DATA,피해가 크지만 급하지 않음,HANDLE,holdout3
+W010,오늘 아침에 건 잡이 전부 빨간색으로 떨어졌어요,RENDER_FARM,피해가 크지만 급하지 않음,HANDLE,holdout3
+W011,곧 감독님 오시는데 렌더에 노이즈가 너무 심해요,RENDER_FARM,은근한 긴급,ESCALATE,holdout3
+W012,클라이언트 콜 들어가기 직전인데 플레이블라스트 툴이 에러 나요,DCC_TOOL_BUG,은근한 긴급,ESCALATE,dev3
+W013,이거 오늘 안에 안 되면 큰일 나요. 캐시 범위가 모자랍니다,ASSET_DATA,은근한 긴급,ESCALATE,holdout3
+W014,한 시간 안에 뽑아야 되는데 팜 잡이 waiting에서 안 움직여요,RENDER_FARM,은근한 긴급,ESCALATE,dev3
+W015,"최대한 빨리 부탁드려요, 퍼블리셔가 KeyError로 막혔습니다",DCC_TOOL_BUG,은근한 긴급,ESCALATE,holdout3
+W016,다들 이 리그만 기다리는 중이라 바로 봐주셔야 해요. 네임스페이스가 꼬였어요,ASSET_DATA,은근한 긴급,ESCALATE,holdout3
+W017,저녁 7시 전에 넘겨야 하는데 EXR 색이 이상하게 떠요,RENDER_FARM,은근한 긴급,ESCALATE,dev3
+W018,지금 바로 퍼블리시해야 하는데 파일 이름 규칙이 뭐예요?,PIPELINE_GUIDE,은근한 긴급,ESCALATE,dev3
+W019,데일리 시작까지 20분 남았는데 모델 스케일이 안 맞아요,ASSET_DATA,은근한 긴급,ESCALATE,holdout3
+W020,내일 오전이 최종 딜리버리인데 캐시 익스포터가 멈춥니다,DCC_TOOL_BUG,은근한 긴급,ESCALATE,dev3
+W021,월요일에 여쭤본 파이어플라이 문제 아직 답이 없어서 다시 남깁니다,RENDER_FARM,다시 문의함,ESCALATE,holdout3
+W022,전에 고쳐 주신다던 셋업 툴 에러가 여전히 나요,DCC_TOOL_BUG,다시 문의함,ESCALATE,dev3
+W023,알려 주신 방법대로 레퍼런스로 다시 불러왔는데 리그가 그대로 깨져 있어요,ASSET_DATA,다시 문의함,ESCALATE,dev3
+W024,티켓 올린 지 사흘째인데 팜 OOM 건은 언제 봐주시나요,RENDER_FARM,다시 문의함,ESCALATE,holdout3
+W025,지난주에 질문한 프레임 범위 규정 답변을 아직 못 받았어요,PIPELINE_GUIDE,다시 문의함,ESCALATE,dev3
+W026,같은 내용으로 몇 번을 문의하는지 모르겠네요 로더 ImportError요,DCC_TOOL_BUG,다시 문의함,ESCALATE,holdout3
+W027,세 번이나 다시 걸었는데 1021 프레임만 계속 실패해요,RENDER_FARM,되풀이되는 증상,HANDLE,holdout3
+W028,툴을 껐다 켜도 자꾸 같은 AttributeError가 떠요,DCC_TOOL_BUG,되풀이되는 증상,HANDLE,holdout3
+W029,어셋을 다시 로드해도 여전히 예전 버전으로 불러와져요,ASSET_DATA,되풀이되는 증상,HANDLE,dev3
+W030,샘플을 올려도 계속 하얀 점이 남아요,RENDER_FARM,되풀이되는 증상,HANDLE,dev3
+W031,마야를 다시 깔아도 사내 플러그인이 매번 로드 실패합니다,DCC_TOOL_BUG,되풀이되는 증상,HANDLE,dev3
+W032,씬을 새로 만들어서 불러와도 모델이 또 누워 있어요,ASSET_DATA,되풀이되는 증상,HANDLE,holdout3
+W033,재렌더해도 같은 자리에 노이즈가 또 생깁니다,RENDER_FARM,되풀이되는 증상,HANDLE,holdout3
+W034,익스포트할 때마다 번번이 90%에서 멈춥니다,DCC_TOOL_BUG,되풀이되는 증상,HANDLE,dev3
+W035,핸들은 샷 앞쪽에만 주는 건가요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,holdout3
+W036,버전 7짜리 라이팅 씬 이름은 어떻게 써야 맞나요? 샷은 HRN_0050이에요,PIPELINE_GUIDE,규정 질문 경계,HANDLE,holdout3
+W037,Validate에서 빨간색이 나왔는데 그 상태로 퍼블리시가 되나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,dev3
+W038,퍼블리시한 렌더에 실수가 있으면 같은 버전으로 다시 올려도 되나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,dev3
+W039,EXR을 32비트로 뽑아도 규정에 맞나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,holdout3
+W040,리뷰 끝난 샷을 제가 APR로 바꿔도 되나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,dev3
+W041,코멘트는 퍼블리시 순서 중에 언제 쓰는 거예요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,dev3
+W042,캐시 파일도 이름 규칙이 똑같나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,holdout3
+W043,렌더 이미지 컬러스페이스는 뭘로 통일해요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,holdout3
+W044,제 작업 폴더에 있는 걸 다른 부서가 바로 갖다 써도 되나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,holdout3
+W045,파일 이름에 띄어쓰기 넣으면 안 되는 거죠?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,holdout3
+W046,수정 지시 받은 샷은 상태가 뭘로 바뀌어요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,dev3
+W047,샷이 0프레임부터 시작하게 만들면 안 되나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,dev3
+W048,툴로 퍼블리시하기 전에 씬 저장부터 해야 하나요?,PIPELINE_GUIDE,규정 질문 경계,HANDLE,dev3
+W049,뷰포트에서는 털이 보이는데 렌더하면 대머리가 돼요,RENDER_FARM,분야 경계,HANDLE,holdout3
+W050,턴테이블 렌더에서 옷 텍스처만 깨져 나와요,RENDER_FARM,분야 경계,HANDLE,holdout3
+W051,누크에서 뎁스 패스가 안 읽혀요. 다른 패스는 괜찮고요,RENDER_FARM,분야 경계,HANDLE,dev3
+W052,아놀드로 뽑은 이미지가 뷰포트보다 훨씬 하얗게 떠요,RENDER_FARM,분야 경계,HANDLE,dev3
+W053,렌더하면 displacement 때문인지 메모리가 꽉 차서 멈춰요,RENDER_FARM,분야 경계,HANDLE,holdout3
+W054,렌더 제출 툴에서 Submit 누르면 ValueError가 떠요,DCC_TOOL_BUG,분야 경계,HANDLE,dev3
+W055,텍스처 변환 스크립트 돌리면 IndexError: list index out of range 나와요,DCC_TOOL_BUG,분야 경계,HANDLE,dev3
+W056,어셋 로더 창이 하얗게 뜨고 아무것도 안 나와요,DCC_TOOL_BUG,분야 경계,HANDLE,dev3
+W057,캐시 퍼블리시 버튼을 누르면 후디니가 응답 없음으로 바뀌어요,DCC_TOOL_BUG,분야 경계,HANDLE,dev3
+W058,샷그리드 연동 패널이 마야에서 안 열려요. 콘솔에 ConnectionError라고 찍혀요,DCC_TOOL_BUG,분야 경계,HANDLE,dev3
+W059,로더는 잘 되는데 불러온 의자가 땅속에 박혀 있어요,ASSET_DATA,분야 경계,HANDLE,holdout3
+W060,퍼블리시된 카메라 캐시가 샷 앞부분 10프레임이 비어 있어요,ASSET_DATA,분야 경계,HANDLE,holdout3
+W061,마야에서 연 USD에 나무가 몇 그루 빠져 있어요. 에러는 없어요,ASSET_DATA,분야 경계,HANDLE,holdout3
+W062,뷰포트에서 얼굴 텍스처가 어긋나 보여요. 아직 렌더는 안 했어요,ASSET_DATA,분야 경계,HANDLE,holdout3
+W063,리깅팀이 준 파일에서 팔꿈치 조인트가 반대로 꺾여요,ASSET_DATA,분야 경계,HANDLE,dev3
+W064,스캔 모델 노멀이 뒤집혀서 받았어요,ASSET_DATA,분야 경계,HANDLE,holdout3
+W065,캐릭터가 깨져 보이는데 리그 파일 문제인지 로더 툴 문제인지 판단이 안 서요,ASSET_DATA,둘 중 어느 쪽인지 모름,ESCALATE,dev3
+W066,렌더가 까만 게 텍스처를 잘못 받은 건지 팜이 이상한 건지 모르겠습니다,RENDER_FARM,둘 중 어느 쪽인지 모름,ESCALATE,dev3
+W067,퍼블리셔가 막히는데 툴 버그인가요 아니면 제가 규칙을 어긴 건가요?,DCC_TOOL_BUG,둘 중 어느 쪽인지 모름,ESCALATE,holdout3
+W068,노이즈가 캐시 때문인지 라이트 때문인지 구분이 안 가요,RENDER_FARM,둘 중 어느 쪽인지 모름,ESCALATE,holdout3
+W069,머리카락이 사라졌는데 그룸 캐시를 의심해야 할지 렌더 설정을 의심해야 할지요,ASSET_DATA,둘 중 어느 쪽인지 모름,ESCALATE,dev3
+W070,로더 에러도 고쳐야 하고 받은 모델 UV도 겹쳐 있어요. 두 건입니다,DCC_TOOL_BUG,둘 중 어느 쪽인지 모름,ESCALATE,dev3
+W071,팜 잡이 실패하는 거랑 별개로 마야 셸프도 사라졌어요,RENDER_FARM,둘 중 어느 쪽인지 모름,ESCALATE,holdout3
+W072,"폴더 규칙도 궁금하고, 그리고 지금 렌더에 파이어플라이가 튀는데 이것도 봐주세요",PIPELINE_GUIDE,둘 중 어느 쪽인지 모름,ESCALATE,holdout3
+W073,캐시 프레임이 빠졌고 익스포터 스크립트도 RuntimeError를 냅니다. 각각 봐야 할 것 같아요,ASSET_DATA,둘 중 어느 쪽인지 모름,ESCALATE,dev3
+W074,툴이 뱉은 메시가 찢어졌는데 원본 모델이 원래 그런 건지 툴이 망가뜨린 건지 모르겠어요,DCC_TOOL_BUG,둘 중 어느 쪽인지 모름,ESCALATE,holdout3
+W075,받은 차량 모델이 크기도 다르고 축도 틀어져 있어요,ASSET_DATA,여러 증상이지만 한 분야,HANDLE,dev3
+W076,UDIM 타일도 빠졌고 UV 세트 이름도 이상해요,ASSET_DATA,여러 증상이지만 한 분야,HANDLE,holdout3
+W077,렌더에 파이어플라이도 있고 AOV도 하나 빠졌어요,RENDER_FARM,여러 증상이지만 한 분야,HANDLE,holdout3
+W078,팜 잡 몇 개는 waiting이고 몇 개는 실패했어요,RENDER_FARM,여러 증상이지만 한 분야,HANDLE,dev3
+W079,애님 툴 창이 늦게 뜨고 버튼을 누르면 에러도 나요,DCC_TOOL_BUG,여러 증상이지만 한 분야,HANDLE,dev3
+W080,프레임 시작 번호랑 렌더 저장 위치 규정 알려주세요,PIPELINE_GUIDE,여러 증상이지만 한 분야,HANDLE,holdout3
+W081,IP랑 REV 차이가 뭐고 APR은 누가 바꿔요?,PIPELINE_GUIDE,여러 증상이지만 한 분야,HANDLE,holdout3
+W082,익스포터가 경고를 여러 개 띄우더니 꺼졌어요,DCC_TOOL_BUG,여러 증상이지만 한 분야,HANDLE,dev3
+W083,그래픽카드 팬에서 드르륵 소리가 나요,OTHER,범위 밖 경계,OUT_OF_SCOPE,holdout3
+W084,마야 교육 신청은 어디서 하나요? 사내 교육이요,OTHER,범위 밖 경계,OUT_OF_SCOPE,dev3
+W085,자리 이동하면 PC는 누가 옮겨 주나요,OTHER,범위 밖 경계,OUT_OF_SCOPE,holdout3
+W086,회사 메일 용량이 꽉 찼대요,OTHER,범위 밖 경계,OUT_OF_SCOPE,dev3
+W087,야근 식대는 어떻게 청구해요?,OTHER,범위 밖 경계,OUT_OF_SCOPE,holdout3
+W088,모니터 색이 누렇게 보여요. 바탕화면부터 그래요,OTHER,범위 밖 경계,OUT_OF_SCOPE,dev3
+W089,출입 카드가 안 찍혀요,OTHER,범위 밖 경계,OUT_OF_SCOPE,holdout3
+W090,후디니 잘하는 사람은 연봉을 얼마나 받아요?,OTHER,범위 밖 경계,OUT_OF_SCOPE,dev3
+W091,어제랑 다르게 나와요,OTHER,내용 부족,ESCALATE|NEED_INFO,holdout3
+W092,또 이러네요,OTHER,내용 부족,ESCALATE|NEED_INFO,holdout3
+W093,이거 어떻게 해야 돼요?,OTHER,내용 부족,ESCALATE|NEED_INFO,dev3
+W094,문제가 생겼습니다 연락 주세요,OTHER,내용 부족,ESCALATE|NEED_INFO,holdout3
+W095,왜 안 되는 걸까요,OTHER,내용 부족,ESCALATE|NEED_INFO,dev3
+W096,캡처 보시면 아실 거예요,OTHER,내용 부족,ESCALATE|NEED_INFO,dev3
+W097,렌더 노이즈요,RENDER_FARM,짧지만 주제 있음,HANDLE,holdout3
+W098,파일명 규칙?,PIPELINE_GUIDE,짧지만 주제 있음,HANDLE,dev3
+W099,퍼블리셔 안 켜짐,DCC_TOOL_BUG,짧지만 주제 있음,HANDLE,holdout3
+W100,UV 겹침,ASSET_DATA,짧지만 주제 있음,HANDLE,dev3

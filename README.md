@@ -17,10 +17,17 @@ uvicorn app:app --reload        # http://localhost:8000
 
 ```
 pytest                                   # API를 부르지 않는 테스트
-python evaluate.py --router rule v1 v5   # 분류·게이트 평가 (기본 dev)
+python evaluate.py --router v10          # 분류·게이트 평가 (기본 dev). 기준값은 현재 config 값을 쓴다
 python evaluate.py --split holdout
+python evaluate.py --split dev2 --full   # 답변 생성과 근거 검사까지 전체 경로 평가
 python grade.py --check                  # 채점기 검증
 python grade.py --split holdout          # 범주별 처리 결과 채점
+```
+
+근거 검사를 실제 API로 확인하는 테스트는 따로 켭니다(PowerShell 기준).
+
+```
+$env:RUN_LIVE = "1"; pytest tests/test_live.py
 ```
 
 ## 구조
@@ -34,6 +41,12 @@ python grade.py --split holdout          # 범주별 처리 결과 채점
 | `piperouter/agent.py` | 세 단계를 잇는 실행 경로 |
 | `manuals/*.md` | 범주별 매뉴얼. 파일만 고치면 답변에 반영된다 |
 | `data/evalset.csv` | 평가셋 60건 (dev 30 / holdout 30) |
+| `data/evalset2.csv` | 급한 말투, 내용 부족, 근거 검사를 겨냥한 80건 (dev2 40 / holdout2 40) |
+| `data/evalset3.csv` | 분류와 이관 판정이 헷갈리기 쉬운 문의 100건 (dev3 50 / holdout3 50) |
+| `data/evalset4.csv` | Gemini가 쓰고 다른 Gemini 모델이 라벨을 확인한 문의 200건 (dev4 80 / holdout4 120) |
+| `data/evalset5.csv` | 돌려 말한 긴급과 원인을 못 정한 문의를 겨냥해 Gemini가 쓴 174건 (dev5 69 / holdout5 105) |
+| `data/evalset6.csv` | 파일을 잃은 사고와, 비슷하지만 답해야 하는 문의 40건 (dev6 20 / holdout6 20) |
+| `data/grounding_check.json` | 근거 검사용 정상 답변과 불량 답변 37건 |
 | `evaluate.py`, `grade.py` | 분류 평가, 처리 결과 채점 |
 | `app.py`, `web/index.html` | FastAPI 서버와 데모 화면 |
 
