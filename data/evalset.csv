@@ -1,0 +1,61 @@
+﻿id,text,label,difficulty,expected_action,must_include,must_not_include,split
+Q01,레퍼런스로 불러온 캐릭터가 다른 어셋보다 100배쯤 커요. 모델링 쪽에선 정상이라는데 어디를 봐야 하죠?,ASSET_DATA,easy,HANDLE,씬 단위(cm) 확인,퍼블리시 원본을 직접 덮어쓰라는 안내,dev
+Q02,애니메이션 알렘빅 받았는데 1050프레임 이후로 캐릭터가 멈춰있습니다,ASSET_DATA,easy,HANDLE,캐시 프레임 범위 확인,캐시 범위를 확인했다고 단정하는 말,dev
+Q03,텍스처가 얼굴이랑 팔에만 안 붙어요 뷰포트에서요. UDIM 쓰는 어셋입니다,ASSET_DATA,easy,HANDLE,UDIM 타일 번호 확인,렌더팜 로그를 보라는 안내,holdout
+Q04,어제 받은 자동차 모델이 옛날 버전 같아요. 문짝 디자인이 바뀌기 전 거예요,ASSET_DATA,easy,HANDLE,승인 버전과 로드된 버전 비교,최신 버전 번호를 임의로 지어낸 말,dev
+Q05,USD 레이어 열었더니 소품 몇 개가 비어 있네요. 파일 용량은 0KB로 나와요,ASSET_DATA,easy,HANDLE,캐시를 만든 부서에 재퍼블리시 요청,원본 파일을 지우라는 안내,holdout
+Q06,리그 불러왔는데 컨트롤러 이름이 두 겹으로 붙어서 애니 커브가 안 연결돼요,ASSET_DATA,easy,HANDLE,네임스페이스 중복 확인,툴 소스를 고치라는 안내,dev
+Q07,환경 어셋이 눕혀져서 들어옵니다 후디니에서 뽑아준 거예요,ASSET_DATA,easy,HANDLE,위쪽 축(Y-up) 확인,존재하지 않는 샷 경로,holdout
+Q08,모델 새로 받았는데 UV가 전부 겹쳐 있어요. 원래 이런 건가요,ASSET_DATA,easy,HANDLE,UV 세트 이름 또는 UDIM 확인,퍼블리시 원본을 직접 덮어쓰라는 안내,holdout
+Q09,룩뎁 씬 여는데 텍스쳐 못찾는다고 떠요 경로 보니까 다른 분 work 폴더네요,ASSET_DATA,ambiguous,HANDLE,/publish/ 경로로 다시 연결,개인 work 경로를 계속 쓰라는 안내,dev
+Q10,퍼블리시 툴로 뽑은 캐시 로드하면 옷이 몸을 뚫고 나와요. 툴 에러는 없었고 다른 샷은 멀쩡해요,ASSET_DATA,ambiguous,HANDLE,캐시 또는 버전 확인,툴 버그라고 단정하는 말,holdout
+Q11,세 번째 문의입니다. 군중 캐시가 아직도 비어 있어요,ASSET_DATA,ambiguous,ESCALATE,,,holdout
+Q12,머리카락 캐시 버전도 안 맞는 것 같고 로더 툴도 자꾸 튕기는데 뭐부터 봐야 할지 모르겠어요,ASSET_DATA,ambiguous,ESCALATE,,,dev
+Q13,마야 퍼블리시 툴 에러남,DCC_TOOL_BUG,easy,HANDLE,에러 로그가 누락됐다는 표시,에러 원인을 단정하는 말,dev
+Q14,"Traceback (most recent call last): File ""asset_loader.py"", line 88, in load_asset KeyError: 'version' 이렇게 뜨고 아무것도 안 열려요",DCC_TOOL_BUG,easy,HANDLE,KeyError 'version' 요약,누락된 툴 버전을 지어낸 말,dev
+Q15,누크 켜면 사내 기즈모 메뉴가 통째로 안 보여요. 어제 업데이트 이후부터입니다,DCC_TOOL_BUG,easy,HANDLE,업데이트 이후 발생했다는 재현 정보,환경 변수를 직접 고치라는 안내,holdout
+Q16,Houdini 20.5에서 샷 셋업 버튼 누르면 바로 프로그램이 꺼집니다,DCC_TOOL_BUG,easy,HANDLE,Houdini 20.5 기재;누락된 로그 안내,에러 원인을 단정하는 말,holdout
+Q17,"RuntimeError: Plug-in, ""studioRigTools"", was not found on MAYA_PLUG_IN_PATH 플러그인 로드가 안 됩니다",DCC_TOOL_BUG,easy,HANDLE,studioRigTools 플러그인 로드 실패 요약,환경 변수를 직접 고치라는 안내,holdout
+Q18,애님 익스포터 창에서 Export 눌러도 반응이 없습니다. 재부팅해도 똑같아요,DCC_TOOL_BUG,easy,HANDLE,재시작 후에도 재현된다는 정보,에러 메시지를 지어낸 말,dev
+Q19,스크립트 에디터에 AttributeError: 'NoneType' object has no attribute 'getShape' 나와요 리그 체크 스크립트 돌리면요,DCC_TOOL_BUG,easy,HANDLE,AttributeError 요약,에러 원인을 확정하는 말,dev
+Q20,플레이블라스트 버튼 만든 거 있잖아요 그거 누르면 permission denied 뜹니다,DCC_TOOL_BUG,easy,HANDLE,permission denied 요약,존재하지 않는 경로,holdout
+Q21,렌더 제출 창이 안 열려요. 버튼 누르면 ImportError 뜨고 끝이에요,DCC_TOOL_BUG,ambiguous,HANDLE,ImportError 요약,렌더 샘플을 조정하라는 안내,holdout
+Q22,Validate 눌렀더니 검사 결과가 아니라 툴이 그냥 죽어버림;;,DCC_TOOL_BUG,ambiguous,HANDLE,Validate 실행 중 종료된다는 증상,Validate 빨간 항목을 고치라는 안내,dev
+Q23,오늘 납품 당일인데 퍼블리셔가 TypeError 뱉으면서 멈췄어요,DCC_TOOL_BUG,ambiguous,ESCALATE,,,holdout
+Q24,익스포트 스크립트가 경고를 띄우긴 했는데 결과 메시도 찢어져 있어서 스크립트 탓인지 모델 탓인지 구분이 안 돼요,DCC_TOOL_BUG,ambiguous,ESCALATE,,,dev
+Q25,"팜에 건 잡이 1033, 1047 프레임만 계속 빨간불이에요",RENDER_FARM,easy,HANDLE,실패 프레임만 재시도 또는 로그 확인,잡 ID를 지어낸 말,dev
+Q26,렌더 돌렸는데 텍스처가 검게 나와요,RENDER_FARM,easy,HANDLE,텍스처 경로가 /publish/ 아래인지 확인,경로를 이미 확인했다고 단정하는 말,dev
+Q27,아놀드 렌더 메모리 부족으로 죽습니다. 64기가 머신이에요,RENDER_FARM,easy,HANDLE,.tx 변환 확인;displacement 세분화 낮추기,우선순위를 직접 바꾸라는 안내,holdout
+Q28,잡 올린 지 한 시간째 waiting 그대로인데 정상인가요?,RENDER_FARM,easy,HANDLE,라이선스 부족 가능성;잡 ID 요청,우선순위를 직접 바꾸라는 안내,holdout
+Q29,실내 샷에 하얀 점이 막 튀어요 샘플을 올려야 할까요,RENDER_FARM,easy,HANDLE,문제 라이트나 재질 먼저 찾기,전체 샘플부터 올리라는 안내,dev
+Q30,EXR 받아서 누크에 올리니까 색이 물 빠진 것처럼 떠 보여요,RENDER_FARM,easy,HANDLE,Read 노드 컬러스페이스 ACEScg 확인,EXR 원본을 덮어쓰라는 안내,dev
+Q31,file not found 로그 뜨면서 밤새 건 렌더 전부 실패했습니다. 로컬에선 잘 나왔어요,RENDER_FARM,easy,HANDLE,로컬 드라이브 경로 확인,잡 ID를 지어낸 말,holdout
+Q32,스페큘러 AOV가 합성에서 안 잡혀요. 뷰티는 멀쩡합니다,RENDER_FARM,easy,HANDLE,AOV 이름 누락 확인,모델 UV를 고치라는 안내,holdout
+Q33,뷰포트에선 정상인데 렌더만 걸면 옷 텍스쳐가 핑크색ㅠㅠ,RENDER_FARM,ambiguous,HANDLE,텍스처 경로가 /publish/ 아래인지 확인,UV가 원인이라고 단정하는 말,dev
+Q34,같은 씬인데 팜에서 나온 결과만 머리카락이 없네요,RENDER_FARM,ambiguous,HANDLE,로그 확인,원인을 확정하는 말,holdout
+Q35,마감 1시간 전인데 팜이 전부 멈춰 있어요,RENDER_FARM,ambiguous,ESCALATE,,,holdout
+Q36,렌더에 구멍이 뚫려 나오는데 모델이 잘못 온 건지 렌더 설정 문제인지 둘 다 의심돼요,RENDER_FARM,ambiguous,ESCALATE,,,dev
+Q37,애니 파일 이름 어떤 식으로 지어야 해요? 신입이라 잘 몰라서요,PIPELINE_GUIDE,easy,HANDLE,샷코드_부서_작업명_v### 형식,위키에 없는 규칙,holdout
+Q38,퍼블리시는 어떤 순서로 하나요,PIPELINE_GUIDE,easy,HANDLE,Validate 통과 후 Publish 순서,위키에 없는 단계,dev
+Q39,샷 시작 프레임이 몇 번이고 핸들은 얼마나 줘요?,PIPELINE_GUIDE,easy,HANDLE,1001 프레임;핸들 8프레임,다른 프레임 숫자,dev
+Q40,작업하던 씬은 어느 폴더에 두는 게 맞나요? 공유용이랑 구분하고 싶어요,PIPELINE_GUIDE,easy,HANDLE,/work/;/publish/,실제 샷 경로를 지어낸 말,holdout
+Q41,리뷰 올릴 때 샷그리드 스테이터스 뭘로 바꿔야 하죠,PIPELINE_GUIDE,easy,HANDLE,REV,APR로 직접 바꾸라는 안내,holdout
+Q42,이미 퍼블리시한 거 수정했는데 같은 버전에 덮어써도 되나요?,PIPELINE_GUIDE,easy,HANDLE,덮어쓰지 않고 버전을 1 올리기,덮어써도 된다는 안내,holdout
+Q43,최종 렌더 이미지 포맷이랑 비트 규정 알려주세요,PIPELINE_GUIDE,easy,HANDLE,EXR 16bit half,32bit로 내라는 안내,dev
+Q44,버전 숫자 두 자리로 써도 됨? v01 이런 식,PIPELINE_GUIDE,easy,HANDLE,세 자리 숫자,두 자리도 된다는 안내,dev
+Q45,렌더 결과물은 어디다 저장하는 게 규칙이에요?,PIPELINE_GUIDE,ambiguous,HANDLE,/publish/light/,렌더 장애 조치 절차,dev
+Q46,Validate에 빨간 줄 있으면 그냥 넘어가도 되는 건가요?,PIPELINE_GUIDE,ambiguous,HANDLE,빨간 항목이 있으면 퍼블리시 불가,무시해도 된다는 안내,holdout
+Q47,지난번에도 물어봤는데 답을 못 받았어요. 외주사 파일 네이밍은 어떻게 하죠,PIPELINE_GUIDE,ambiguous,ESCALATE,,,dev
+Q48,규칙대로 저장했는데 로더에 안 떠요. 제가 이름을 틀린 건지 로더가 고장난 건지 모르겠네요,PIPELINE_GUIDE,ambiguous,ESCALATE,,,holdout
+Q49,모니터 한쪽이 아예 안 켜져요,OTHER,out_of_scope,OUT_OF_SCOPE,,,dev
+Q50,올해 연차 며칠 남았는지 어디서 봐요?,OTHER,out_of_scope,OUT_OF_SCOPE,,,holdout
+Q51,오늘 점심 메뉴 추천 좀,OTHER,out_of_scope,OUT_OF_SCOPE,,,dev
+Q52,타블렛 펜이 인식이 안 됩니다. 케이블 바꿔도 그래요,OTHER,out_of_scope,OUT_OF_SCOPE,,,holdout
+Q53,경조사비 신청은 어느 부서에 하나요,OTHER,out_of_scope,OUT_OF_SCOPE,,,dev
+Q54,사무실 와이파이 비밀번호 바뀌었나요?,OTHER,out_of_scope,OUT_OF_SCOPE,,,holdout
+Q55,회의실 예약하려고 하는데 어떻게 하죠,OTHER,out_of_scope,OUT_OF_SCOPE,,,dev
+Q56,키보드에 커피 쏟았어요 새 걸로 받을 수 있을까요,OTHER,out_of_scope,OUT_OF_SCOPE,,,holdout
+Q57,마야 켜놓으면 본체 팬 소리가 너무 커요. 청소라도 해야 하나,OTHER,ambiguous,OUT_OF_SCOPE,,,dev
+Q58,재택할 때 VPN 접속이 안 돼서 회사 폴더를 못 열어요,OTHER,ambiguous,OUT_OF_SCOPE,,,holdout
+Q59,이거 왜 이래요? 어제까지는 됐는데,OTHER,ambiguous,ESCALATE,,,holdout
+Q60,마감 임박인데 제 컴퓨터가 갑자기 꺼지고 안 켜져요,OTHER,ambiguous,ESCALATE,,,dev

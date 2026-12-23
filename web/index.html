@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFX PipeRouter</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 8h5l3-4h4M7 8l3 4h4' fill='none' stroke='%23e8a33d' stroke-width='2'/></svg>">
+<style>
+:root{--bg:#1d2023;--panel:#272b2f;--well:#1a1d1f;--line:#3b4147;--text:#e9ebec;--dim:#a4acb3;--accent:#e8a33d;
+  --HANDLE:#5fc08f;--ESCALATE:#f08a5d;--OUT_OF_SCOPE:#a4acb3;--NEED_INFO:#7fb3e6;--state:var(--dim)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1160px;margin:0 auto;padding:32px 20px 64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+header{grid-column:1/-1}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}
+h2{font-size:15px;margin:0 0 12px}
+header p{margin:4px 0 0;color:var(--dim)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px}
+.input{position:sticky;top:16px}
+label{display:block;font-weight:600;font-size:15px}
+textarea{width:100%;min-height:140px;margin-top:8px;padding:12px;resize:vertical;background:var(--well);color:inherit;border:1px solid var(--line);border-radius:6px;font:inherit}
+.count{text-align:right;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:transparent;padding:6px 12px}
+button:hover{border-color:var(--dim)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.samples{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.samples button{font-size:14px}
+.go{width:100%;margin-top:20px;padding:12px;background:var(--accent);border-color:var(--accent);color:#1d1607;font-weight:700}
+.go:hover{border-color:#fff}.go:disabled{opacity:.55;cursor:wait}
+input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 0}
+.hint{color:var(--dim);font-size:14px;margin:4px 0 0}
+#out{display:grid;gap:24px;min-width:0}
+.path{display:flex;align-items:center;list-style:none;margin:0 0 20px;padding:0;font:13px/1.4 Consolas,ui-monospace,monospace}
+.path li{border:1px solid var(--line);border-radius:4px;padding:5px 10px;color:var(--dim);white-space:nowrap}
+.path li.on{border-color:var(--state);color:var(--text)}
+.path li.off{border-style:dashed;opacity:.6}
+.path i{flex:1;height:1px;min-width:8px;background:var(--line)}.path i.on{background:var(--state)}
+.verdict{border-left:4px solid var(--state);padding-left:14px;margin-bottom:20px}
+.verdict b{display:block;font-size:21px;line-height:1.35;color:var(--state)}
+.verdict code{font:13px Consolas,ui-monospace,monospace;color:var(--dim)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 20px}
+.facts dt{color:var(--dim);font-size:13px}.facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:7px 0;color:var(--dim)}
+.bar.top{color:var(--text);font-weight:600}
+.track{height:12px;background:var(--well);border-radius:2px;overflow:hidden}
+.fill{height:100%;background:#69727a;border-radius:0 2px 2px 0}.top .fill{background:var(--accent)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lead{font-size:17px;margin:0 0 16px}
+h3{font-size:14px;margin:20px 0 6px;color:var(--dim);font-weight:600}
+ul,ol{margin:0;padding-left:22px}li{margin:4px 0}
+.checks{list-style:none;padding:0}.checks label{font-weight:400;display:grid;grid-template-columns:20px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.checks input{margin-top:6px;accent-color:var(--HANDLE)}.checks b,.steps b{display:block}
+.steps li{padding:6px 0 6px 4px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:8px 0;border-top:1px solid var(--line)}
+th{width:92px;color:var(--dim);font-weight:400;font-size:14px}.missing{color:var(--ESCALATE)}
+.example{font:14px/1.6 Consolas,ui-monospace,monospace;background:var(--well);padding:10px 12px;border-radius:6px}
+.evidence{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:14px;color:var(--dim)}
+.evidence p{margin:4px 0}.evidence code{color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.error{color:var(--ESCALATE)}
+[hidden]{display:none!important}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding-top:20px}.input{position:static}.bar{grid-template-columns:118px 1fr 40px}.path li{padding:5px 7px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>VFX PipeRouter</h1>
+    <p>파이프라인 문의를 분류해 바로 처리하고, 애매하거나 급한 문의는 담당 TD에게 넘깁니다. 매뉴얼은 가상 스튜디오 기준입니다.</p>
+  </header>
+
+  <section class="input">
+    <form id="form">
+      <label for="text">문의 내용</label>
+      <textarea id="text" placeholder="예: 렌더 돌렸는데 텍스처가 검게 나와요" required></textarea>
+      <div class="count" id="count"></div>
+      <h2>예시로 채우기</h2>
+      <div class="samples" id="samples"></div>
+      <label for="threshold">확신도 커트라인 <output id="tval"></output></label>
+      <input type="range" id="threshold" min="0" max="1" step="0.05">
+      <p class="hint">확신도가 이 값보다 낮으면 답하지 않고 TD에게 넘깁니다.</p>
+      <button class="go" id="go">분류하고 처리하기</button>
+    </form>
+  </section>
+
+  <div id="out" aria-live="polite">
+    <section id="empty"><h2>진단 결과</h2><p class="hint">문의를 입력하면 고른 범주, 확신도, 처리 여부와 결과물이 여기에 나옵니다.</p></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// 모델이 만든 글은 모두 textContent로 넣어 HTML로 해석되지 않게 한다
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.flat().filter(k => k != null && k !== false));
+  return n;
+}
+// 결과물에 섞인 마크다운 백틱을 지운다
+const clean = x => typeof x === "string" ? x.replaceAll("`", "") : Array.isArray(x) ? x.map(clean) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, clean(v)])) : x;
+const list = (items, tag = "ul") => el(tag, {}, items.map(t => el("li", {textContent: t})));
+const block = (title, items) => items?.length ? [el("h3", {textContent: title}), list(items)] : [];
+const pct = v => Math.round(v * 100) + "%";
+
+const SAMPLES = {
+  "어셋 문제": "애니메이션 캐시를 불러왔는데 중간부터 캐릭터가 멈춰 있어요",
+  "툴 버그": "Maya 2025에서 퍼블리셔 버튼 누르면 이렇게 떠요\nTraceback (most recent call last):\n  File \"publisher.py\", line 42, in publish\nAttributeError: 'NoneType' object has no attribute 'name'",
+  "렌더 장애": "팜 렌더가 메모리 초과로 계속 죽어요. 털 많은 캐릭터 샷입니다",
+  "규정 질문": "퍼블리시할 때 파일 이름 규칙이 어떻게 되나요?",
+  "섞인 문의": "캐릭터 어셋 버전도 이상한 것 같고 퍼블리시 툴도 자꾸 꺼져요. 어느 쪽 문제인지 모르겠어요",
+  "긴급 문의": "마감 1시간 전인데 렌더가 하나도 안 나와요",
+  "범위 밖": "모니터 하나 더 신청하려면 어디에 말해야 하나요?",
+};
+const VERDICT = {HANDLE: "바로 처리했습니다", ESCALATE: "담당 TD에게 넘깁니다", OUT_OF_SCOPE: "범위 밖이라 안내 후 종료합니다", NEED_INFO: "내용을 더 알려 주세요"};
+const RESULT_TITLE = {ASSET_DATA: "어셋 점검 체크리스트", DCC_TOOL_BUG: "TD 전달용 버그 티켓", RENDER_FARM: "렌더 1차 조치 가이드", PIPELINE_GUIDE: "위키 답변"};
+
+const RENDER = {
+  ASSET_DATA: r => [
+    el("p", {className: "lead", textContent: r.summary}),
+    el("ul", {className: "checks"}, r.checklist.map(c => el("li", {}, el("label", {},
+      el("input", {type: "checkbox"}), el("span", {}, el("b", {textContent: c.title}), c.how))))),
+    block("재현 확인을 위해 알려 주세요", r.questions)],
+  DCC_TOOL_BUG: r => [
+    el("p", {className: "lead", textContent: r.title}),
+    el("table", {}, el("tbody", {}, [["DCC", r.dcc], ["툴", r.tool], ["증상", r.error_summary], ["심각도", r.severity],
+      ["재현 정보", r.repro.join("\n")], ["누락 정보", r.missing_info.join(", ")]].map(([k, v]) => el("tr", {},
+        el("th", {scope: "row", textContent: k}),
+        el("td", {textContent: v || (k === "누락 정보" ? "없음" : "문의에 없음"), className: (k === "누락 정보" ? v : !v) ? "missing" : "", style: "white-space:pre-line"}))))),
+    block("접수 전에 해 주세요", r.next_steps)],
+  RENDER_FARM: r => [
+    el("p", {className: "lead", textContent: r.summary}),
+    el("ol", {className: "steps"}, r.steps.map(s => el("li", {}, el("b", {textContent: s.action}), s.detail))),
+    el("h3", {textContent: "여기서 멈추고 TD에게 알리세요"}), el("div", {textContent: r.stop_when}),
+    block("TD에게 넘길 때 필요한 정보", r.questions)],
+  PIPELINE_GUIDE: r => [
+    el("p", {className: "lead", textContent: r.answer}),
+    r.example && el("div", {className: "example", textContent: r.example}),
+    r.not_covered && [el("h3", {textContent: "위키에 없는 내용"}), el("div", {textContent: r.not_covered})]].flat(),
+};
+
+let routes = {}, maxChars = 2000;
+
+function path(d) {
+  const classified = d.route != null, handled = d.action === "HANDLE", tried = handled || (d.action === "ESCALATE" && classified && /매뉴얼에 없는|만들지 못해/.test(d.reason));
+  const node = (t, on) => el("li", {textContent: t, className: on ? "on" : "off"});
+  const wire = on => el("i", {className: on ? "on" : ""});
+  const p = el("ol", {className: "path"}, node("classify", classified), wire(classified), node("gate", true), wire(tried), node("handler", tried));
+  p.setAttribute("aria-label", "실행 경로. 점선은 실행하지 않은 단계");
+  return p;
+}
+
+function show(d) {
+  const card = el("section", {}, path(d),
+    el("div", {className: "verdict"}, el("b", {textContent: VERDICT[d.action]}), el("div", {textContent: d.reason}), el("code", {textContent: d.action})));
+  card.style.setProperty("--state", `var(--${d.action})`);
+  if (d.error) card.append(el("p", {className: "error", textContent: d.error}));
+  if (d.route) {
+    const facts = [["고른 범주", d.route_name], ["확신도", pct(d.confidence)], ["커트라인", pct(d.threshold)], ["섞인 문의일 확률", pct(d.mixed)], ["걸린 시간", d.elapsed + "초"]];
+    card.append(el("dl", {className: "facts"}, facts.map(([k, v]) => el("div", {}, el("dt", {textContent: k}), el("dd", {textContent: v})))),
+      el("h2", {textContent: "범주별 확률"}),
+      ...Object.entries(routes).map(([k, name]) => {
+        const v = d.probs[k] ?? 0, fill = el("div", {className: "fill"});
+        fill.style.width = v * 100 + "%";
+        return el("div", {className: "bar" + (k === d.route ? " top" : "")}, el("span", {textContent: name}), el("div", {className: "track"}, fill), el("span", {textContent: pct(v)}));
+      }));
+  }
+  const title = d.result ? RESULT_TITLE[d.route] : "안내";
+  const head = el("div", {className: "row"}, el("h2", {textContent: title}));
+  if (d.result && d.route === "DCC_TOOL_BUG") {
+    const b = el("button", {type: "button", textContent: "JSON 복사"});
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(JSON.stringify(d.result, null, 2)); b.textContent = "복사했습니다"; }
+      catch { b.textContent = "복사하지 못했습니다"; }
+    };
+    head.append(b);
+  }
+  const res = el("section", {}, head, d.result ? RENDER[d.route](clean(d.result)).flat() : el("p", {className: "lead", textContent: d.message}));
+  const ev = Object.entries(d.evidence);
+  if (ev.length) res.append(el("div", {className: "evidence"}, el("h2", {textContent: "근거로 쓴 매뉴얼"}),
+    ev.map(([k, v]) => el("p", {}, el("code", {textContent: k}), " " + v.replaceAll("`", "")))));
+  $("out").replaceChildren(card, res);
+}
+const notice = (title, text, cls) => $("out").replaceChildren(el("section", {}, el("h2", {textContent: title}), el("p", {className: cls, textContent: text})));
+
+const sync = () => { $("tval").textContent = pct($("threshold").value); $("count").textContent = `${$("text").value.length} / ${maxChars}`; };
+$("text").oninput = $("threshold").oninput = sync;
+$("samples").append(...Object.entries(SAMPLES).map(([k, v]) => el("button", {type: "button", textContent: k, onclick() { $("text").value = v; sync(); }})));
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("go").disabled = true; $("go").textContent = "처리하는 중…";
+  notice("진단 결과", "문의를 분류하고 있습니다. 보통 5초 안팎이 걸립니다.", "hint");
+  try {
+    const r = await fetch("/api/route", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text: $("text").value, threshold: +$("threshold").value})});
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) show(d);
+    else notice("처리하지 못했습니다", typeof d.detail === "string" ? d.detail : `요청을 확인한 뒤 다시 시도해 주세요. (오류 ${r.status})`, "error");
+  } catch { notice("서버에 연결하지 못했습니다", "네트워크 상태를 확인하고 다시 시도해 주세요.", "error"); }
+  $("go").disabled = false; $("go").textContent = "분류하고 처리하기";
+  if (innerWidth <= 820) $("out").scrollIntoView({behavior: "smooth"});
+};
+
+fetch("/api/config").then(r => r.json()).then(c => { routes = c.routes; maxChars = c.max_chars; $("text").maxLength = maxChars; $("threshold").value = c.threshold; sync(); })
+  .catch(() => notice("서버에 연결하지 못했습니다", "페이지를 새로 고쳐 주세요.", "error"));
+</script>
+</body>
+</html>
